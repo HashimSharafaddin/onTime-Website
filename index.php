@@ -44,8 +44,9 @@
 </head>
 <body class="text-center" cz-shortcut-listen="true">
     <div class="container">
+
         <form class="form-signin" method="post" action="action/login.php">
-            <img class="mb-4" src="assets/img/edu_book.png" alt="" width="100" height="130">
+            <img class="mb-4" src="assets/img/app_icon.png" alt="" width="100" height="130">
             <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
             <input type="email" id="inputEmail" class="form-control" name="email"placeholder="Email address" required="" autofocus="">
             <input type="password" id="inputPassword" class="form-control" name="password" placeholder="Password" required="">

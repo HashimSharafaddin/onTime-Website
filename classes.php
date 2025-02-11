@@ -9,8 +9,6 @@
 
 	<div class="mx-auto col-sm-12 main-section" id="myTab" role="tablist">
 
-<!--        --><?php //include 'include/child-tab.php';?>
-
 		<div class="tab-content" id="myTabContent">	
 			<div role="tabpanel">
 				<div class="card">
@@ -75,16 +73,16 @@
                                             <td><?php echo $row['from_date'] ?> - <?php echo $row['to_date'] ?></td>
 
 											<td>
-                                                <a href="classinfo.php?id=<?php echo $row['id'];?>" class="btn btn-success" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-edit"></i></a>
+                                                <a href="classinfo.php?id=<?php echo $row['id'];?>" class="btn btn-success" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-edit" title="Edit"></i></a>
 
-                                                <a href="classmembers.php?id=<?php echo $row['id'];?>" class="btn btn-primary" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-list"></i></a>
+                                                <a href="classmembers.php?id=<?php echo $row['id'];?>" class="btn btn-primary" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-users" title="Students"></i></a>
 
-                                                <a href="lectures.php?c_id=<?php echo $row['id'];?>" class="btn btn-primary" style="margin-left: 10px;margin-right: 10px; color: #9fd256"><i class="fa fa-list"></i></a>
+                                                <a href="lectures.php?c_id=<?php echo $row['id'];?>" class="btn btn-primary" style="margin-left: 10px;margin-right: 10px; color: #9fd256"><i class="fa fa-list" title="Lectures"></i></a>
 
-                                                <a href="addstudentclass.php?id=<?php echo $row['id'];?>" class="btn btn-info" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-plus"></i></a>
+                                                <a href="addstudentclass.php?id=<?php echo $row['id'];?>" class="btn btn-info" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-user-plus"  title="Add student"></i></a>
 
                                                 <a href="?id_class=<?php echo $row['id'];?>" class="btn btn-danger" style="margin-left: 10px;margin-right: 10px;"
-                                                   onclick="return confirm('Are you sure you want to delete this class?')"><i class="fa fa-trash"></i></a>
+                                                   onclick="return confirm('Are you sure you want to delete this class?')"><i class="fa fa-trash" title="Delete"></i></a>
 
 											</td>
 											</tr>

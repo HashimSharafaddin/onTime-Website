@@ -1,13 +1,19 @@
 <?php include 'include/header.php';?>
 <?php include 'include/demo.php';?>
+<?php include 'image/baseurl.php';?>
 
 
-<div class="sidebar">
+
+<div class="nav">
+
 
     <nav>
         <div class="logo">
             <div class="logo-image">
-                <img src="logo.png" alt="">
+                <a href="home.php">
+                    <img src="http://localhost/smartAttendance/assets/img/app_icon.png" alt="" width="170" height="250">
+                </a>
+
             </div>
         </div>
 
@@ -27,8 +33,23 @@
 
                 <li class="navList" data-page="collegelist">
                     <a href="collegelist.php">
-                        <ion-icon name="school-outline"></ion-icon>
+                        <ion-icon name="business-outline"></ion-icon>
                         <span class="links">Colleges</span>
+                    </a>
+                </li>
+
+
+
+
+
+
+
+                <li class="navList" data-page="majorslist">
+                    <a href="majorslist.php">
+<!--                        <ion-icon name="list-outline"></ion-icon>-->
+                        <ion-icon name="school-outline"></ion-icon>
+
+                        <span class="links">Majors</span>
                     </a>
                 </li>
 
@@ -45,19 +66,6 @@
 
 
 
-                <li class="navList" data-page="majorslist">
-                    <a href="majorslist.php">
-                        <ion-icon name="list-outline"></ion-icon>
-                        <span class="links">Majors</span>
-                    </a>
-                </li>
-
-
-
-
-
-
-
                 <li class="navList" data-page="students">
                     <a href="students.php">
                         <ion-icon name="person-outline"></ion-icon>
@@ -70,7 +78,7 @@
 
                 <li class="navList" data-page="subjects">
                     <a href="subjects.php">
-                        <ion-icon name="list-outline"></ion-icon>
+                        <ion-icon name="book-outline"></ion-icon>
                         <span class="links">Subjects</span>
                     </a>
                 </li>
@@ -79,7 +87,7 @@
 
                 <li class="navList" data-page="classes">
                     <a href="classes.php">
-                        <ion-icon name="analytics-outline"></ion-icon>
+                        <ion-icon name="list-outline"></ion-icon>
                         <span class="links">Classes</span>
                     </a>
                 </li>
@@ -93,13 +101,13 @@
 
 
 
-            <ul class="bottom-link">
-                <li>
-                    <a href="#">
-                        <ion-icon name="person-circle-outline"></ion-icon>
-                        <span class="links">Profile</span>
-                    </a>
-                </li>
+            <ul class="bottom-link" style="margin-bottom: 40px;">
+<!--                <li>-->
+<!--                    <a href="#">-->
+<!--                        <ion-icon name="person-circle-outline"></ion-icon>-->
+<!--                        <span class="links">Profile</span>-->
+<!--                    </a>-->
+<!--                </li>-->
                 <li>
                     <a href="include/logout.php">
                         <ion-icon name="log-out-outline"></ion-icon>

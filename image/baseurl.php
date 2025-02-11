@@ -10,7 +10,7 @@
 	}
 	else
 	{
-		$file_path = 'http://'.$_SERVER['localhost'] . '/on_time/';
+		$file_path = 'http://'.$_SERVER['localhost'] . '/smartAttendance/';
 		$image_path = 'http://'.$_SERVER['localhost'] . '/on_time/image/user/';
 		$image_author = 'http://'.$_SERVER['localhost'] . '/on_time/image/image_author/';
 		$image_content = 'http://'.$_SERVER['localhost'] . 'localhost/on_time/image/image_book/';
@@ -18,7 +18,7 @@
 	}
 
 	// live (dont change anything in here)
-	// if(isset($_SERVER['HTTPS'] ) ) {  
+	// if(isset($_SERVER['HTTPS'] ) ) {
 
 	//  $file_path = 'https://'.$_SERVER['SERVER_NAME'] . '/';
 	// 	$image_path = 'https://'.$_SERVER['SERVER_NAME'] . '/image/user/';

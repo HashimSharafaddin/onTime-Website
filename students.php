@@ -86,8 +86,8 @@
                                             </td>
 
 											<td>
-                                                <a href="studentinfo.php?id=<?php echo $row['id'];?>" class="btn btn-success"><i class="fa fa-edit"></i></a>
-                                                <a href="?id_user=<?php echo $row['id'];?>" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this student?')"><i class="fa fa-trash"></i></a>
+                                                <a href="studentinfo.php?id=<?php echo $row['id'];?>" class="btn btn-success" style="margin: 5px;"><i class="fa fa-edit"></i></a>
+                                                <a href="?id_user=<?php echo $row['id'];?>" class="btn btn-danger" style="margin: 5px;" onclick="return confirm('Are you sure you want to delete this student?')"><i class="fa fa-trash"></i></a>
 											</td>
 											</tr>
 										<?php }

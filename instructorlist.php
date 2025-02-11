@@ -72,11 +72,10 @@
 
 											<td>
 
-                                                <a href="instructorinfo.php?id=<?php echo $row['id'];?>" class="btn btn-success"><i class="fa fa-edit"></i></a>
+                                                <a href="instructorinfo.php?id=<?php echo $row['id'];?>" class="btn btn-success" style="margin: 5px"><i class="fa fa-edit"></i></a>
 
-                                                <a href="lecture.php?lec=<?php echo $row['id_packs'];?>" class="btn btn-info"><i class="fa fa-plus"></i></a>
 
-                                                <a href="?id_inst=<?php echo $row['id'];?>" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this news?')"><i class="fa fa-trash"></i></a>
+                                                <a href="?id_inst=<?php echo $row['id'];?>" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this news?')" style="margin: 5px"><i class="fa fa-trash"></i></a>
 
 											</td>
 											</tr>

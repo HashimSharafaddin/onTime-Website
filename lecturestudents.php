@@ -3,7 +3,7 @@
 <body>
 	<div class="container col-lg-11">
 	<div class="mx-auto col-sm-12 main-section" id="myTab" role="tablist">
-		<?php include 'include/child-tab.php';?>
+<!--		--><?php //include 'include/child-tab.php';?>
 		<div class="tab-content" id="myTabContent">	
 			<div role="tabpanel">
 				<div class="card">
@@ -63,18 +63,18 @@
                                             <td>
                                                 <?php
                                                 if($row['present_flag']=="1"){?>
-                                                    <span class="badge badge-success-lighten" style="color: #0acf97; background-color: rgba(10,207,151,.18);">Present</span>
+                                                    <span class="badge badge-success-lighten" style="color: lightgreen; background-color: #979797; padding: 8px; font-size: 15px">Present</span>
                                                 <?php }
 
                                                 else if($row['present_flag'] =="0"){?>
-                                                    <span class="badge badge-dark-lighten" style="color: #000000; background-color: rgba(49,58,70,.18);">Absent</span>
+                                                    <span class="badge badge-dark-lighten" style="color: red; background-color: #979797; padding: 8px; font-size: 15px" >Absent</span>
                                                 <?php }
 
                                                 ?>
                                             </td>
 
 											<td>
-                                                <a href="studentinfo.php?id=<?php echo $row['student_id'];?>" class="btn btn-success" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-edit"></i></a>
+                                                <a href="studentinfo.php?id=<?php echo $row['student_id'];?>" class="btn btn-success" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-eye"></i></a>
 											</td>
 											</tr>
 										<?php }

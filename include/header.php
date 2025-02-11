@@ -77,9 +77,9 @@
 	<style type="text/css">
 
 
-	  input[type="file"] {
-	  display: block;
-	}
+        input[type="file"] {
+            display: block;
+        }
 	.imageThumb {
 	  max-height: 75px;
 	  border: 2px solid;
@@ -113,30 +113,13 @@
         margin: 0;
         padding: 0;
         box-sizing: border-box;
+
     }
 
     body {
         width: 100%;
         background-color: #e6f2ff;
         font-family: 'Poppins', sans-serif;
-    }
-
-    nav .logo {
-        display: flex;
-        align-items: center;
-    }
-
-    nav .logo-image {
-        width: 45px;
-        height: 90px;
-    }
-
-    nav .logo-image img {
-        width: auto;
-        height: 60px;
-        object-fit: cover;
-        padding-left: 18px;
-        margin-top: 10px;
     }
 
 
@@ -150,8 +133,30 @@
         padding: 10px 0 10px 10px;
     }
 
-    nav .menu-items {
-        margin-top: 40px;
+
+      nav .logo {
+          display: flex;
+          align-items: center;
+
+      }
+
+      nav .logo-image {
+          width: 100px;
+          height: 100px;
+      }
+
+      nav .logo-image img {
+          width: auto;
+          height: 140px;
+          object-fit: cover;
+          padding-left: 18px;
+          margin-top: 5px;
+          margin-bottom: 5px;
+      }
+
+
+      nav .menu-items {
+        margin-top: 65px;
         display: flex;
         flex-direction: column;
         height: calc(100vh - 150px);
@@ -225,31 +230,43 @@
         color: #1891d1;
     }
 
-    .dashboard {
-        position: center;
-        left: 250px;
-        width: calc(100% - 250px);
-        /*width: 100%;*/
-        /*min-height:     100vh;*/
-
-        background-color: #e6f2ff;
-        padding: 0px 15px;
-    }
+      .dashboard {
+          /*position: relative;*/
+          overflow: auto;
+          display: flex; /* Ensures flexbox behavior */
+          flex-direction: column; /* Stack elements vertically */
+          align-items: flex-start; /* Align content at the start horizontally */
+          justify-content: flex-start; /* Align content at the start vertically */
+          /*left: 250px;*/
+          /*width: calc(100% - 250px);*/
+          /* min-height: 100vh;*/
+          background-color: #e6f2ff;
+          padding: 15px;
+          /*box-sizing: border-box; !* Ensure padding is included in the width *!*/
+      }
 
       .mcontainer {
-        position: relative;
-        left: 250px;
-        width: calc(100% - 250px);
-          min-height:     100vh;
-        background-color: #e6f2ff;
-        padding: 15px 15px 15px 15px;
-    }
+          position: relative;
+          left: 250px;
+          width: calc(100% - 250px);
+          min-height:     90vh;
+          background-color: #e6f2ff;
+          padding: 15px 15px 15px 15px;
+          font-family: Helvetica, Arial, sans-serif;
 
+      }
 
-    .container {
-        padding-left: 10px;
-    }
+      .top-bar {
+          position: relative;
+          left: 250px;
+          width: calc(100% - 250px);
+          overflow: visible;
+          /*min-height:     10vh;*/
+          background-color: blue;
+          padding: 15px 15px 15px 15px;
+          font-family: Helvetica, Arial, sans-serif;
 
+      }
 
 
     .mcontainer .title {
@@ -275,13 +292,13 @@
     }
 
 
-    .container .title {
+    .mcontainer .title {
         display: flex;
         align-items: center;
         margin: 60px 0 30px;
     }
 
-    .container .title ion-icon {
+    .mcontainer .title ion-icon {
         width: 35px;
         height: 35px;
         padding: 5px;
@@ -290,34 +307,37 @@
         border-radius: 6px;
     }
 
-    .container .title .text {
+    .mcontainer .title .text {
         font-size: 44px;
         font-weight: 500;
         color: #002960;
         margin-left: 10px;
     }
 
-    .container .boxes {
+    .mcontainer .boxes {
         display: flex;
         justify-content: space-between;
-
+        margin-top: 25px;
+        margin-bottom: 25px;
+        /*bottom: 0;*/
+        align-items: start;
 
     }
 
-    .container .boxes .box {
+    .mcontainer .boxes .box {
         display: flex;
         flex-direction: column;
         align-items: center;
-        width: calc(100%/4 - 15px);
-        padding: 15px 20px;
+        width: calc(100%/3 - 40px);
+        padding: 20px 20px;
         border-radius: 10px;
         background-color: #9cdef5;
     }
 
     .boxes .box ion-icon {
-        font-size: 35px;
+        font-size: 45px;
         color: black;
-        margin: 5px;
+        margin: 10px;
     }
 
     .boxes .box .text {
@@ -327,7 +347,7 @@
     }
 
     .boxes .box .number {
-        font-size: 40px;
+        font-size: 50px;
         font-weight: 500;
         color: black;
     }
@@ -348,36 +368,36 @@
         background-color: #99BEBC;
     }
 
-    .container .table-design{
+    .mcontainer .table-design{
         padding: 0px 20px 40px 70px;
         background-color: black;
     }
 
-    .container .activity {
+    .mcontainer .activity {
         width: 90%;
         font-size: 18px;
         color: #333;
         margin-top: 20px;
     }
 
-    .container .activity thead tr th{
+    .mcontainer .activity thead tr th{
         text-align: left;
         padding-bottom: 20px;
         font-size: 20px;
     }
 
-    .container .activity tbody tr td{
+    .mcontainer .activity tbody tr td{
         color: #333;
         white-space: nowrap;
         padding: 4px;
     }
 
-    .container .activity tbody tr td a.delete-btn{
+    .mcontainer .activity tbody tr td a.delete-btn{
         color: #000;
         text-decoration: none;
     }
 
-    .container .activity tbody tr.odd{
+    .mcontainer .activity tbody tr.odd{
         background-color: #ceecf6;
 
     }
