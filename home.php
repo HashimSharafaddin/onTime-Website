@@ -26,6 +26,15 @@ $subject_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT (SELECT COUNT(id
 	<div class="dashboard">
 
 	<div class="mcontainer">
+    <h1 style="font-size: 32px; 
+           font-weight: bold; 
+           text-align: center; 
+           color: #2c3e50; 
+           margin: 25px 0; 
+           text-transform: uppercase;
+           letter-spacing: 2px;">
+    Web Portal for College & Management
+</h1>
 
         <div class="overview" >
             <div class="title">

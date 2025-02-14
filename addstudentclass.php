@@ -164,13 +164,6 @@
                             </script>
 
 
-
-
-
-
-
-
-
                             <div class="form-group row">
 								<div class="col-lg-12 text-center">
 									<input type="submit" name="submit" class="btn btn-primary" value="Save">

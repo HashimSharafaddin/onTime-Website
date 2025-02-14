@@ -149,7 +149,7 @@
           width: auto;
           height: 140px;
           object-fit: cover;
-          padding-left: 18px;
+          padding-left: 58px;
           margin-top: 5px;
           margin-bottom: 5px;
       }
