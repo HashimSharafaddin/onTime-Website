@@ -9,11 +9,12 @@
 
     <nav>
         <div class="logo">
+     
             <div class="logo-image">
                 <a href="home.php">
-                    <img src="http://localhost/smartAttendance/assets/img/app_icon.png" alt="" width="170" height="250">
+                    <img src="assets/img/app_icon.png" alt="" width="150" height="220">
                 </a>
-
+            
             </div>
         </div>
 

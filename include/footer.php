@@ -37,12 +37,7 @@ function myFunction() {
      	});
     });
 </script>
-<div class="footer">
-    <div class="col col-md-12" style="text-align: center; margin-top: 50px;">
-        <h6>Made By: </h6>
-        Hashim
-    </div>
-</div>
+
 <script src="assets/jasny/js/bootstrap-fileupload.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
 <script src="assets/jquery.fancybox-1.3.4/fancybox/jquery.mousewheel-3.0.4.pack.js"></script>
