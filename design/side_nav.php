@@ -47,7 +47,6 @@
 
                 <li class="navList" data-page="majorslist">
                     <a href="majorslist.php">
-<!--                        <ion-icon name="list-outline"></ion-icon>-->
                         <ion-icon name="school-outline"></ion-icon>
 
                         <span class="links">Majors</span>
@@ -103,12 +102,6 @@
 
 
             <ul class="bottom-link" style="margin-bottom: 40px;">
-<!--                <li>-->
-<!--                    <a href="#">-->
-<!--                        <ion-icon name="person-circle-outline"></ion-icon>-->
-<!--                        <span class="links">Profile</span>-->
-<!--                    </a>-->
-<!--                </li>-->
                 <li>
                     <a href="include/logout.php">
                         <ion-icon name="log-out-outline"></ion-icon>

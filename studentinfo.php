@@ -1,9 +1,11 @@
 <?php include 'include/header.php';?>
 <?php include 'include/demo.php';?>
+
+
 <body>
 	<div class="container col-lg-11">
 	<div class="mx-auto col-sm-12 main-section" id="myTab" role="tablist">
-<!--		--><?php //include 'include/child-tab.php';?>
+		<?php include 'include/child-tab.php';?>
 		<div class="tab-content" id="myTabContent">	
 			<div role="tabpanel">
 				<div class="card">

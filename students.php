@@ -7,9 +7,8 @@
 	<div class="mcontainer">
 <!--	<div class="container col-lg-11">-->
 	<div class="mx-auto col-sm-12 main-section" id="myTab" role="tablist">
-<!--	<div >-->
-<!--		--><?php //include 'include/child-tab.php';?>
-<!--        --><?php //include 'include/tab.php';?>
+
+
 
         <div class="tab-content" id="myTabContent">
 			<div role="tabpanel">

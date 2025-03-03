@@ -4,8 +4,7 @@
 <?php include 'design/side_nav.php';?>
 
 <body>
-<!--	<div class="container col-lg-11">-->
-<div class="mcontainer">
+ <div class="mcontainer">
 
 	<div class="mx-auto col-sm-12 main-section" id="myTab" role="tablist">
 <!--		--><?php //include 'include/child-tab.php';?>
