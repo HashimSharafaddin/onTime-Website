@@ -40,7 +40,7 @@
 
                             mysqli_query($conn, $query);
                             ?>
-                            <script type="text/javascript">window.location = '../classes.php';</script>
+                            <script type="text/javascript">window.location = 'classes.php';</script>
                             <?php
                         }
                         ?>
