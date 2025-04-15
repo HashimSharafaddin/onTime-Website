@@ -170,6 +170,32 @@ font-weight: 500;
                         <form class="form" style="padding-right: 20%;padding-left: 20%;" role="form" method="post" enctype="multipart/form-data">
 
                             <div class="form-group row">
+								<label class="col-lg-3 col-form-label form-control-label">Semester</label>
+								<div class="col-lg-9">
+									<?php
+										include 'include/connection.php';
+										$cat_que = "SELECT * FROM tbl_semester";
+										$cat_sel = mysqli_query($conn, $cat_que);
+										$cat_sel_equals = mysqli_query($conn, $cat_que);
+										$data_name = mysqli_fetch_assoc($cat_sel_equals);
+									?>
+									<select name="subject" class="form-control" required>
+										<?php while ($data = mysqli_fetch_assoc($cat_sel)) {
+											if ($data['id'] == $result['subject_id']) {?>
+												<option selected="<?php echo $result['subject_id'];?>" value="<?php echo $data['id'];?>">
+													<?php echo $data['name'];?>
+												</option>
+											<?php } else { ?>
+												<option value="<?php echo $data['id'];?>">
+													<?php echo $data['name'];?>
+												</option>
+											}
+										<?php }} ?>
+									</select>
+								</div>
+							</div>
+
+                            <div class="form-group row">
 								<label class="col-lg-3 col-form-label form-control-label">Subject</label>
 								<div class="col-lg-9">
 									<?php

@@ -41,6 +41,35 @@
 
 
 
+<!--                <li class="navList has-submenu" data-page="academics">-->
+<!--                    <a href="academics">-->
+<!--                        <ion-icon name="book-outline"></ion-icon>-->
+<!--                        <span class="links">Academics</span>-->
+<!--                        <ion-icon name="chevron-down-outline" class="submenu-arrow"></ion-icon>-->
+<!--                    </a>-->
+<!--                    <ul class="submenu">-->
+<!--                        <li><a href="collegelist.php">Colleges</a></li>-->
+<!---->
+<!--                        <li class="navList"  data-page="semesters">-->
+<!--                            <a href="semesters.php">-->
+<!--                                <ion-icon name="business-outline"></ion-icon>-->
+<!--                                <span class="links">Semesters</span>-->
+<!--                            </a>-->
+<!--                        </li>-->
+<!--                    </ul>-->
+<!--                </li>-->
+
+
+
+                <li class="navList" data-page="semesters">
+                    <a href="semesters.php">
+                        <ion-icon name="business-outline"></ion-icon>
+                        <span class="links">Semesters</span>
+                    </a>
+                </li>
+
+
+
 
 
 
@@ -121,6 +150,7 @@
 
 
     <script>
+
         function setActiveLink(page) {
             document.querySelectorAll(".navList").forEach(el => el.classList.remove('active'));
             const activeLink = document.querySelector(`.navList[data-page="${page}"]`);
@@ -137,26 +167,149 @@
         // Set active link on page load
         setActiveLink(currentPage);
 
-        document.querySelectorAll(".navList").forEach(function(element) {
-            element.addEventListener('click', function(event) {
+        document.querySelectorAll(".navList > a").forEach(function(anchor) { // Target the direct links inside .navList
+            anchor.addEventListener('click', function(event) {
                 event.preventDefault();
-                const clickedPage = this.dataset.page; // Get the data-page value
-                setActiveLink(clickedPage);
-                var index = Array.from(this.parentNode.children).indexOf(this);
+                const parentLi = this.parentNode; // Get the parent .navList
+
+                if (parentLi.classList.contains('has-submenu')) {
+
+                    // event.preventDefault();
+                    parentLi.classList.toggle('active'); // Toggle submenu visibility
+                }
+
+                else {
+                    const clickedPage = parentLi.dataset.page;
+                    setActiveLink(clickedPage); // Set active class on the clicked link's parent
+
+                    var index = Array.from(parentLi.parentNode.children).indexOf(parentLi);
+                    document.querySelectorAll(".data-table").forEach(function(table) {
+                        table.style.display = 'none';
+                    });
+                    var tables = document.querySelectorAll(".data-table");
+                    if (tables.length > index) {
+                        tables[index].style.display = 'block';
+                    }
+                    if (this.getAttribute('href') !== '#analytics') {
+                        window.location.href = this.getAttribute('href');
+                    }
+                }
+            });
+        });
+
+
+        document.querySelectorAll(".navList.has-submenu .submenu a").forEach(function(subAnchor) {
+            subAnchor.addEventListener('click', function(event) {
+                // Optional: collapse submenu if needed
+                const parentNavList = this.closest('.navList.has-submenu');
+                if (parentNavList) {
+                    parentNavList.classList.remove('active');
+                }
+
+                const clickedPage = this.closest('li').dataset.page;
+                if (clickedPage) {
+                    setActiveLink(clickedPage);
+                }
+
+                // Optional: hide all data tables and show corresponding one
+                const index = Array.from(document.querySelector('.navLinks').children).indexOf(parentNavList);
                 document.querySelectorAll(".data-table").forEach(function(table) {
                     table.style.display = 'none';
                 });
-                var tables = document.querySelectorAll(".data-table");
+
+                const tables = document.querySelectorAll(".data-table");
                 if (tables.length > index) {
                     tables[index].style.display = 'block';
                 }
-                if (this.querySelector('a').getAttribute('href') !== '#analytics') {
-                    window.location.href = this.querySelector('a').getAttribute('href');
-                }
 
+                // Allow navigation to the href
+                window.location.href = this.getAttribute('href');
             });
         });
+
+        // document.querySelectorAll(".navList.has-submenu .submenu a").forEach(function(subAnchor) {
+        //     subAnchor.addEventListener('click', function(event) {
+        //         // event.preventDefault();
+        //         const parentLiHasSubmenu = this.parentNode.parentNode.parentNode; // Get the main .navList.has-submenu
+        //         parentLiHasSubmenu.classList.remove('active'); // Collapse the submenu
+        //
+        //         const clickedPage = this.parentNode.dataset.page; // Get data-page from the submenu item's li
+        //         setActiveLink(clickedPage);
+        //
+        //         var index = Array.from(parentLiHasSubmenu.parentNode.children).indexOf(parentLiHasSubmenu);
+        //         document.querySelectorAll(".data-table").forEach(function(table) {
+        //             table.style.display = 'none';
+        //         });
+        //         var tables = document.querySelectorAll(".data-table");
+        //         if (tables.length > index) {
+        //             tables[index].style.display = 'block';
+        //         }
+        //         window.location.href = this.getAttribute('href');
+        //     });
+        // });
     </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!---->
+<!--    <script>-->
+<!--        function setActiveLink(page) {-->
+<!--            document.querySelectorAll(".navList").forEach(el => el.classList.remove('active'));-->
+<!--            const activeLink = document.querySelector(`.navList[data-page="${page}"]`);-->
+<!--            if (activeLink) {-->
+<!--                activeLink.classList.add('active');-->
+<!--            }-->
+<!--        }-->
+<!---->
+<!--        // Get the current page from the URL-->
+<!--        const pathParts = window.location.pathname.split("/");-->
+<!--        let currentPage = pathParts[pathParts.length - 1]; // Get the last part of the path-->
+<!--        currentPage = currentPage.split(".")[0]; // Remove the file extension-->
+<!---->
+<!--        // Set active link on page load-->
+<!--        setActiveLink(currentPage);-->
+<!---->
+<!--        document.querySelectorAll(".navList").forEach(function(element) {-->
+<!--            element.addEventListener('click', function(event) {-->
+<!--                event.preventDefault();-->
+<!--                const clickedPage = this.dataset.page; // Get the data-page value-->
+<!---->
+<!--                // const clickedPage = this.dataset.page;-->
+<!--                const hasSubmenu = this.classList.contains('has-submenu');-->
+<!---->
+<!--                if (hasSubmenu) {-->
+<!--                    event.preventDefault(); // Prevent default link behavior-->
+<!--                    this.classList.toggle('active'); // Toggle the 'active' class-->
+<!--                }-->
+<!--                else {-->
+<!---->
+<!--                    // setActiveLink(clickedPage);-->
+<!--                    var index = Array.from(this.parentNode.children).indexOf(this);-->
+<!--                    document.querySelectorAll(".data-table").forEach(function(table) {-->
+<!--                        table.style.display = 'none';-->
+<!--                    });-->
+<!--                    var tables = document.querySelectorAll(".data-table");-->
+<!--                    if (tables.length > index) {-->
+<!--                        tables[index].style.display = 'block';-->
+<!--                    }-->
+<!--                    if (this.querySelector('a').getAttribute('href') !== '#analytics') {-->
+<!--                        window.location.href = this.querySelector('a').getAttribute('href');-->
+<!--                    }-->
+<!--                }-->
+<!--            });-->
+<!--        });-->
+<!--    </script>-->
 
 
 

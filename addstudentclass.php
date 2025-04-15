@@ -24,8 +24,6 @@
                         $ms = mysqli_query($conn, $query);
                         $result = mysqli_fetch_assoc($ms);
 
-//                        $ms2 = mysqli_query($conn, $query2);
-//                        $result_list = mysqli_fetch_assoc($ms2);
 
                         if (isset($_POST['submit'])) {
 
@@ -33,9 +31,20 @@
 
                             if (isset($_GET['id']) && !empty($_GET['id'])) { // update
                                 $id = $_GET['id'];
+//
+//                                $query = "INSERT INTO tbl_class_students (class_id, student_id, student_acadimic_no )
+//                                        VALUES ('".$id."', '".$student."', (SELECT acadimic_no from tbl_student WHERE id = '".$student."'))";
 
-                                $query = "INSERT INTO tbl_class_students (class_id, student_id, student_acadimic_no ) 
-                                        VALUES ('".$id."', '".$student."', (SELECT acadimic_no from tbl_student WHERE id = '".$student."'))";
+
+                                $query = "INSERT INTO tbl_class_students (class_id, student_id, student_acadimic_no)
+                                            SELECT '$id', '$student', (SELECT acadimic_no FROM tbl_student WHERE id = '$student')
+                                            FROM DUAL
+                                            WHERE NOT EXISTS (
+                                                SELECT 1 FROM tbl_class_students
+                                                WHERE class_id = '$id' AND student_id = '$student'
+                                            )
+                                        ";
+
                             }
 
                             mysqli_query($conn, $query);

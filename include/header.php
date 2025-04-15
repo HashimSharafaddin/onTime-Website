@@ -230,6 +230,69 @@
         color: #1891d1;
     }
 
+
+        /*.nav nav .menu-items .navLinks li.has-submenu {*/
+        /*    position: relative; !* To position the submenu absolutely *!*/
+        /*}*/
+
+        /*.nav nav .menu-items .navLinks li.has-submenu > a {*/
+        /*    display: flex;*/
+        /*    align-items: center;*/
+        /*    justify-content: space-between; !* To push the arrow to the right *!*/
+        /*}*/
+
+        /*.nav nav .menu-items .navLinks li.has-submenu > a .submenu-arrow {*/
+        /*    transition: transform 0.3s ease; !* For smooth arrow rotation *!*/
+        /*}*/
+
+        /*.nav nav .menu-items .navLinks li.has-submenu.active > a .submenu-arrow {*/
+        /*    transform: rotate(-90deg); !* Rotate arrow when submenu is open *!*/
+        /*}*/
+
+        /*.nav nav .menu-items .navLinks li.has-submenu .submenu {*/
+        /*    display: none; !* Initially hide the submenu *!*/
+        /*    position: absolute;*/
+        /*    top: 100%; !* Position below the parent link *!*/
+        /*    left: 0;*/
+        /*    !*background-color: #f0f0f0; !* Adjust as needed *!*!*/
+        /*    width: 100%; !* Make it the same width as the parent *!*/
+        /*    z-index: 10; !* Ensure it's above other content *!*/
+        /*    border-radius: 0 0 5px 5px; !* Optional rounded corners *!*/
+        /*    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); !* Optional shadow *!*/
+        /*    padding: 10px 0;*/
+        /*}*/
+
+        .nav nav .menu-items .navLinks li.has-submenu .submenu li a {
+            padding: 8px 20px;
+            display: block;
+            text-decoration: none;
+            color: #333; /* Adjust as needed */
+            overflow: hidden;
+            transition: background-color 0.2s ease;
+        }
+
+        /*.nav nav .menu-items .navLinks li.has-submenu .submenu li a:hover {*/
+        /*    background-color: #e0e0e0; !* Hover effect *!*/
+        /*}*/
+
+        /*.nav nav .menu-items .navLinks li.has-submenu.active .submenu {*/
+        /*    display: block; !* Show submenu when parent is active *!*/
+        /*}*/
+
+
+
+
+
+        .nav nav .menu-items .navLinks li.has-submenu .submenu {
+            display: none; /* Initially hidden */
+            /* ... other submenu styles ... */
+        }
+
+        .nav nav .menu-items .navLinks li.has-submenu.active .submenu {
+            display: block; /* Shown when parent has 'active' class */
+
+        }
+
       .dashboard {
           /*position: relative;*/
           overflow: auto;

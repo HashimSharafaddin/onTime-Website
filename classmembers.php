@@ -30,9 +30,7 @@
 
 
                         if (isset($_GET['id_std']) && isset($_GET['id'])) {
-
                             $student = $_GET['id_std'];
-
                             $id = $_GET['id'];
 
                             $query = "DELETE FROM tbl_class_students WHERE class_id = '".$id."' AND student_id = '".$student."'";
@@ -93,7 +91,7 @@
 
                             <?php
                             $id = $_GET['id'];
-                            $employee = mysqli_query($conn, "SELECT s.*, sbj_name, sbj_code, inst_name , st.std_name , st.acadimic_no
+                            $employee = mysqli_query($conn, "SELECT s.*, sbj_name, sbj_code, inst_name , student_id,  st.std_name , st.acadimic_no
                                                                             FROM tbl_class AS s 
                                                                             JOIN tbl_subject AS sbj ON sbj.id = s.subject_id 
                                                                             JOIN tbl_instructor AS i ON s.instructor_id = i.id 
@@ -106,8 +104,8 @@
                                 <tr style="margin-top: 20px">
                                     <td><?php echo $row['std_name'] ?> (<?php echo $row['acadimic_no'] ?>)</td>
                                     <td>
-                                        <a href="?id_std=<?php echo $row['id'];?>" class="btn btn-danger" style="margin: 10px;"
-                                           onclick="return confirm('Are you sure you want to delete this class?')"><i class="fa fa-trash"></i></a>
+                                        <a href="?id_std=<?php echo $row['student_id'];?> & id = <?php echo $row['id'];?>" class="btn btn-danger" style="margin: 10px;"
+                                           onclick="return confirm('Are you sure you want to remove student from class?')"><i class="fa fa-trash"></i></a>
 
                                     </td>
                                 </tr> <br style="margin-top: 20px"/>

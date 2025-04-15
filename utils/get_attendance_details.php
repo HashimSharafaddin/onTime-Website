@@ -1,0 +1,40 @@
+<?php
+include '../include/connection.php';
+
+$studentId = $_GET['student_id'];
+$classId = $_GET['class_id'];
+
+$sql_details = "SELECT
+                    l.lec_code AS LectureCode,
+                    l.lec_date AS LectureDate,
+                    CASE WHEN la.student_id IS NOT NULL THEN 'Present' ELSE 'Absent' END AS AttendanceStatusNm,
+                    CASE WHEN la.student_id IS NOT NULL THEN '1' ELSE '0' END AS AttendanceStatus
+                FROM tbl_lectures l
+                LEFT JOIN tbl_lecture_dtl la ON l.lec_code = la.lec_code AND la.student_id = '$studentId'
+                WHERE l.class_id = '$classId'
+                ORDER BY l.lec_date";
+
+$result_details = mysqli_query($conn, $sql_details);
+
+if (mysqli_num_rows($result_details) > 0) {
+    echo '<table class="attendance-table">';
+    echo '<thead><tr> <th>Lecture Date</th><th>Status</th></tr></thead>';
+    echo '<tbody>';
+    while ($row_details = mysqli_fetch_assoc($result_details)) {
+        $statusColor = ($row_details['AttendanceStatus'] == '1') ? 'green' : 'red'; // Determine color
+
+
+        echo '<tr>';
+//        echo '<td>' . $row_details['LectureCode'] . '</td>';
+        echo '<td>' . $row_details['LectureDate'] . '</td>';
+        echo '<td style="color: ' . $statusColor . '">' . $row_details['AttendanceStatusNm'] . '</td>'; // Apply color
+
+        echo '</tr>';
+    }
+    echo '</tbody></table>';
+} else {
+    echo '<p>No attendance details found for this subject.</p>';
+}
+
+mysqli_close($conn);
+?>
