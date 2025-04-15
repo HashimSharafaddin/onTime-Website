@@ -61,12 +61,12 @@
 
 
 
-                <li class="navList" data-page="semesters">
-                    <a href="semesters.php">
-                        <ion-icon name="business-outline"></ion-icon>
-                        <span class="links">Semesters</span>
-                    </a>
-                </li>
+<!--                <li class="navList" data-page="semesters">-->
+<!--                    <a href="semesters.php">-->
+<!--                        <ion-icon name="business-outline"></ion-icon>-->
+<!--                        <span class="links">Semesters</span>-->
+<!--                    </a>-->
+<!--                </li>-->
 
 
 
