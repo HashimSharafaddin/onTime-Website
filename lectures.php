@@ -27,6 +27,7 @@
                                     <th scope="col">Instructor</th>
 <!--                                    <th scope="col">Students count</th>-->
                                     <th scope="col">Presents</th>
+                                    <th scope="col">Excuses</th>
                                     <th scope="col">Absents</th>
                                     <th scope="col">Action</th>
 
@@ -37,15 +38,18 @@
 
                                     $c_id = $_GET['c_id'];
 
+                                    $query = "
+                                    SELECT l.* ,
+                                    (SELECT COUNT(id) from tbl_class_students where class_id = l.class_id) as studentsCount,
+                                    (SELECT inst_name from tbl_instructor where id = l.instructor_id) as inst_name,
+                                    (SELECT sbj_name from tbl_subject where sbj_code = l.sbj_code) as sbj_name,
+                                    (SELECT COUNT( lec_code) from tbl_lecture_dtl where lec_code = l.lec_code) as presentCount ,
+                                    (SELECT COUNT(lec_code) from tbl_excuses where lec_code = l.lec_code AND approve_flag = 1 ) as excusesCount ,
+                                    (SELECT studentsCount - (excusesCount + presentCount) ) AS absentCount
+                                     From tbl_lectures l  WHERE l.class_id = '".$c_id."'";
 
-                                    $employee = mysqli_query($conn,
-                                        "SELECT l.* ,
-                                                	(SELECT COUNT(id) from tbl_class_students where class_id = l.class_id) as studentsCount,
-                                                    (SELECT inst_name from tbl_instructor where id = l.instructor_id) as inst_name,
-                                                	(SELECT sbj_name from tbl_subject where sbj_code = l.sbj_code) as sbj_name,
-                                                	(SELECT COUNT(distinct lec_code) from tbl_lecture_dtl where lec_code = l.lec_code) as presentCount ,
-                                                	(SELECT studentsCount - presentCount) AS absentCount
-                                                From tbl_lectures l WHERE l.class_id = '".$c_id."'");
+
+                                    $employee = mysqli_query($conn, $query);
 
                                     while($row = mysqli_fetch_array($employee))
                                     { ?>
@@ -59,6 +63,7 @@
 
 <!--											<td>--><?php //echo $row['students_count']; ?><!--</td>-->
 											<td><?php echo $row['presentCount']; ?></td>
+											<td><?php echo $row['excusesCount']; ?></td>
 											<td><?php echo $row['absentCount']; ?></td>
 
 

@@ -121,6 +121,12 @@
                     </a>
                 </li>
 
+                <li class="navList" data-page="excuseslist">
+                    <a href="excuseslist.php">
+                        <ion-icon name="document-outline"></ion-icon>
+                        <span class="links">Excuses</span>
+                    </a>
+                </li>
 
 
 

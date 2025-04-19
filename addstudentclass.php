@@ -31,12 +31,9 @@
 
                             if (isset($_GET['id']) && !empty($_GET['id'])) { // update
                                 $id = $_GET['id'];
-//
-//                                $query = "INSERT INTO tbl_class_students (class_id, student_id, student_acadimic_no )
-//                                        VALUES ('".$id."', '".$student."', (SELECT acadimic_no from tbl_student WHERE id = '".$student."'))";
 
-
-                                $query = "INSERT INTO tbl_class_students (class_id, student_id, student_acadimic_no)
+//                                IGNORE
+                                $query = "INSERT  INTO tbl_class_students (class_id, student_id, student_acadimic_no)
                                             SELECT '$id', '$student', (SELECT acadimic_no FROM tbl_student WHERE id = '$student')
                                             FROM DUAL
                                             WHERE NOT EXISTS (
@@ -44,7 +41,6 @@
                                                 WHERE class_id = '$id' AND student_id = '$student'
                                             )
                                         ";
-
                             }
 
                             mysqli_query($conn, $query);
@@ -125,6 +121,8 @@
                                     </select>
                                 </div>
                             </div>
+
+
 
 
 

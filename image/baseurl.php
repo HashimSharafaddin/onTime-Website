@@ -10,11 +10,11 @@
 	}
 	else
 	{
-		$file_path = 'http://'.$_SERVER['localhost'] . '/smartAttendance/';
-		$image_path = 'http://'.$_SERVER['localhost'] . '/on_time/image/user/';
-		$image_author = 'http://'.$_SERVER['localhost'] . '/on_time/image/image_author/';
-		$image_content = 'http://'.$_SERVER['localhost'] . 'localhost/on_time/image/image_book/';
-		$image_chapter = 'http://'.$_SERVER['localhost'] . '/on_time/image/image_lecture/';
+		$file_path = 'http://'.$_SERVER['localhost'] . 'localhost/smartAttendance/';
+		$image_path = 'http://'.$_SERVER['localhost'] . 'localhost/smartAttendance/image/excusesImages/';
+//		$image_author = 'http://'.$_SERVER['localhost'] . '/on_time/image/image_author/';
+//		$image_content = 'http://'.$_SERVER['localhost'] . 'localhost/on_time/image/image_book/';
+//		$image_chapter = 'http://'.$_SERVER['localhost'] . '/on_time/image/image_lecture/';
 	}
 
 	// live (dont change anything in here)

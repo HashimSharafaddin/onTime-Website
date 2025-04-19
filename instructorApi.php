@@ -7,6 +7,7 @@
 <?php
 include 'include/connection.php';
 include 'image/baseurl.php';
+include 'utils/query.php';
 //include 'action/time.php';
 //define('img_content', $image_content);
 //define('img_chapter', $image_chapter);
@@ -282,6 +283,21 @@ else if (isset($_POST['transferLectures'])) {
                 $result['err_no'] = 1;
                 $result['err_msg'] = "Error inserting into sub table: " . $conn->error;
             }
+            else {
+                $limitCheckQuery = $absentLimitQuery . "WHERE student_id = '".$studentId."' AND class_id = '".$classId."'";
+                $limitCheckResult =  mysqli_fetch_assoc(mysqli_query($conn, $limitCheckQuery));
+                if ($limitCheckResult){
+                    $stats = $limitCheckResult['is_active_status'];
+                    $std_id = $limitCheckResult['student_id'];
+                    $cls_id = $limitCheckResult['class_id'];
+                    $upd_query = "UPDATE tbl_class_students SET is_active_flag = '".$stats."' WHERE student_id = '".$std_id."' AND class_id = '".$cls_id."'";
+                    mysqli_query($conn, $upd_query);
+                }
+
+            }
+
+
+
         }
 
         if ($success){
@@ -310,91 +326,6 @@ else if (isset($_POST['transferLectures'])) {
     die($val);
 
 }
-
-
-
-
-//else if (isset($_GET['getStudents'])){
-//
-//
-//    $requestParams = isset($_GET['requestParams']) ? urldecode($_GET['requestParams']) : '{}';
-//
-//// Decode the JSON into an associative array
-//
-//    $params = json_decode($requestParams, true);
-//
-//// Check for JSON decoding errors
-//
-//    if (json_last_error() !== JSON_ERROR_NONE) {
-//        echo json_encode(['error' => 'Invalid JSON format in requestParams']);
-//        exit;
-//
-//    }
-//
-//// Access parameters
-//
-//    if (isset($params['instructorID'])) {
-//        $userID = $params['instructorID'];
-//
-//
-//        $query = "
-//               SELECT s.*, sbj_code, inst_name ,  st.id as std_id , st.std_name , st.acadimic_no
-//               FROM tbl_class AS s
-//               JOIN tbl_subject AS sbj ON sbj.id = s.subject_id
-//               JOIN tbl_instructor AS i ON s.instructor_id = i.id
-//               JOIN tbl_class_students AS cs ON s.id = cs.class_id
-//               JOIN tbl_student AS st ON st.id = cs.student_id
-//               where CURDATE() BETWEEN s.from_date AND s.to_date AND s.instructor_id = '".$userID."'";
-//        $sql1 = mysqli_query($conn, $query);
-//        $name = array();
-//
-//        while ($students = mysqli_fetch_assoc($sql1)) {
-//
-//
-//            $comment['classId'] = $students['id'];
-//            $comment['studentName'] = $students['std_name'];
-//            $comment['studentId'] = $students['std_id'];
-//            $comment['studentAcademicNo'] = $students['acadimic_no'];
-//            $comment['classroomNo'] = $students['classroom_no'];
-//            $comment['sbjName'] = $students['sbj_name'];
-//            $comment['sbjCode'] = $students['sbj_code'];
-//
-//            array_push($name, $comment);
-//        }
-//
-//        if ($name==null){
-//            $result['err_no'] = 1;
-//            $result['err_msg'] = 'No data';
-//            $response['result'] = $result;
-//            $data = array('Students'=> null);
-//            $response['Data'] = $data;
-//        }
-//        else {
-//            $result['err_no'] = 0;
-//            $result['err_msg'] = 'Success';
-//            $response['result'] = $result;
-//            $data = array('Students'=> $name);
-//            $response['Data'] = $data;
-//        }
-//
-//    }
-//    else {
-//        // Handle missing userID in requestParams
-//        $result['err_no'] = 1;
-//        $result['err_msg'] = 'Field instructorID is required';
-//        $response['result'] = $result;
-//        $data = array('Students'=> null);
-//        $response['Data'] = $data;
-//    }
-//
-//    header( 'Content-Type: application/json; charset=utf-8' );
-//    echo $val= str_replace('\\/', '/', json_encode($response,JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
-//    die();
-//
-//
-//
-//}
-
 
 
 

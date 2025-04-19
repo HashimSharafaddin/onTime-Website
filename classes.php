@@ -3,7 +3,9 @@
 <?php include 'design/side_nav.php';?>
 
 <body>
-<!--	<div class="container col-lg-11">-->
+
+<!--ALTER TABLE tbl_class ADD COLUMN lecture_count int NOT NULL-->
+<!--ALTER TABLE tbl_class_students ADD COLUMN is_active_flag int NOT NULL DEFAULT 1-->
 
 <div class="mcontainer">
 
@@ -26,6 +28,7 @@
                     <?php
                     if (isset($_GET['id_class'])) {
                         $deleteNews = $_GET['id_class'];
+                        $news_del = "DELETE FROM tbl_class_students WHERE class_id = '".$deleteNews."'";
                         $news_del = "DELETE FROM tbl_class WHERE id = '".$deleteNews."'";
                         $news_del_path = "SELECT * FROM tbl_class_students WHERE class_id = '".$deleteNews."'";
                         $que_del_path = mysqli_query($conn, $news_del_path);
@@ -46,7 +49,7 @@
                                     <th scope="col">Subject</th>
                                     <th scope="col">Classroom</th>
                                     <th scope="col">Instructor</th>
-                                    <th scope="col">Students count</th>
+                                    <th scope="col">No. of Students</th>
                                     <th scope="col">Days</th>
                                     <th scope="col">Date</th>
                                     <th scope="col">Action</th>
@@ -79,7 +82,7 @@
 
                                                 <a href="lectures.php?c_id=<?php echo $row['id'];?>" class="btn btn-primary" style="margin-left: 10px;margin-right: 10px; color: #9fd256"><i class="fa fa-list" title="Lectures"></i></a>
 
-                                                <a href="addstudentclass.php?id=<?php echo $row['id'];?>" class="btn btn-info" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-user-plus"  title="Add student"></i></a>
+<!--                                                <a href="addstudentclass.php?id=--><?php //echo $row['id'];?><!--" class="btn btn-info" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-user-plus"  title="Add student"></i></a>-->
 
                                                 <a href="?id_class=<?php echo $row['id'];?>" class="btn btn-danger" style="margin-left: 10px;margin-right: 10px;"
                                                    onclick="return confirm('Are you sure you want to delete this class?')"><i class="fa fa-trash" title="Delete"></i></a>

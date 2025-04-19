@@ -3,17 +3,12 @@
 <?php include 'design/side_nav.php';?>
 
 <body>
-
 	<div class="mcontainer">
-<!--	<div class="container col-lg-11">-->
-	<div class="mx-auto col-sm-12 main-section" id="myTab" role="tablist">
+        <div class="mx-auto col-sm-12 main-section" id="myTab" role="tablist">
 
-
-
-        <div class="tab-content" id="myTabContent">
+            <div class="tab-content" id="myTabContent">
 			<div role="tabpanel">
 				<div class="card">
-
 
 
                     <div class="card-header">
@@ -86,7 +81,14 @@
 
 											<td>
                                                 <a href="studentinfo.php?id=<?php echo $row['id'];?>" class="btn btn-success" style="margin: 5px;"><i class="fa fa-edit"></i></a>
+
+                                                <a href="studentreport.php?id=<?php echo $row['id'];?>" class="btn btn-primary" style="margin:5px;"><i class="fa fa-file"></i></a>
+
+
                                                 <a href="?id_user=<?php echo $row['id'];?>" class="btn btn-danger" style="margin: 5px;" onclick="return confirm('Are you sure you want to delete this student?')"><i class="fa fa-trash"></i></a>
+
+
+
 											</td>
 											</tr>
 										<?php }

@@ -136,6 +136,7 @@ font-weight: 500;
                             $instructor = $_POST['instructor'];
                             $subject = $_POST['subject'];
                             $classroom = $_POST['classroom'];
+                            $lec_count = $_POST['lec_count'];
                             $date1 = $_POST['fromdate'];
                             $date2 = $_POST['todate'];
                             $from_time = $_POST['fromtime'];
@@ -150,13 +151,13 @@ font-weight: 500;
                                 $id = $_GET['id'];
                                 $query = "UPDATE tbl_class SET days = '".$days."', from_date = '".$from_date."',
                                  to_date = '".$to_date."', from_time = '".$from_time."', to_time = '".$to_time."',
-                                 classroom_no = '".$classroom."', subject_id = '".$subject."', instructor_id = '".$instructor."'
+                                 classroom_no = '".$classroom."', lecture_count = '".$lec_count."', subject_id = '".$subject."', instructor_id = '".$instructor."'
                                  WHERE id = '".$id."'";
                             }
                             else {// add new
 
-                                $query = "INSERT INTO tbl_class (days, from_date, to_date, from_time, to_time, classroom_no, subject_id, instructor_id ) 
-                                        VALUES ('".$days."', '".$from_date."', '".$to_date."','".$from_time."', '".$to_time."', '".$classroom."',  '".$subject."', '".$instructor."')";
+                                $query = "INSERT INTO tbl_class (days, from_date, to_date, from_time, to_time, classroom_no, lecture_count, subject_id, instructor_id ) 
+                                        VALUES ('".$days."', '".$from_date."', '".$to_date."','".$from_time."', '".$to_time."', '".$classroom."', '".$lec_count."',  '".$subject."', '".$instructor."')";
                             }
 
                             mysqli_query($conn, $query);
@@ -169,31 +170,46 @@ font-weight: 500;
 
                         <form class="form" style="padding-right: 20%;padding-left: 20%;" role="form" method="post" enctype="multipart/form-data">
 
+<!--                            <div class="form-group row">-->
+<!--								<label class="col-lg-3 col-form-label form-control-label">Semester</label>-->
+<!--								<div class="col-lg-9">-->
+<!--									--><?php
+//										include 'include/connection.php';
+//										$cat_que = "SELECT * FROM tbl_semester";
+//										$cat_sel = mysqli_query($conn, $cat_que);
+//										$cat_sel_equals = mysqli_query($conn, $cat_que);
+//										$data_name = mysqli_fetch_assoc($cat_sel_equals);
+//									?>
+<!--									<select name="subject" class="form-control" required>-->
+<!--										--><?php //while ($data = mysqli_fetch_assoc($cat_sel)) {
+//											if ($data['id'] == $result['subject_id']) {?>
+<!--												<option selected="--><?php //echo $result['subject_id'];?><!--" value="--><?php //echo $data['id'];?><!--">-->
+<!--													--><?php //echo $data['name'];?>
+<!--												</option>-->
+<!--											--><?php //} else { ?>
+<!--												<option value="--><?php //echo $data['id'];?><!--">-->
+<!--													--><?php //echo $data['name'];?>
+<!--												</option>-->
+<!--											}-->
+<!--										--><?php //}} ?>
+<!--									</select>-->
+<!--								</div>-->
+<!--							</div>-->
+
+
+
+
                             <div class="form-group row">
-								<label class="col-lg-3 col-form-label form-control-label">Semester</label>
-								<div class="col-lg-9">
-									<?php
-										include 'include/connection.php';
-										$cat_que = "SELECT * FROM tbl_semester";
-										$cat_sel = mysqli_query($conn, $cat_que);
-										$cat_sel_equals = mysqli_query($conn, $cat_que);
-										$data_name = mysqli_fetch_assoc($cat_sel_equals);
-									?>
-									<select name="subject" class="form-control" required>
-										<?php while ($data = mysqli_fetch_assoc($cat_sel)) {
-											if ($data['id'] == $result['subject_id']) {?>
-												<option selected="<?php echo $result['subject_id'];?>" value="<?php echo $data['id'];?>">
-													<?php echo $data['name'];?>
-												</option>
-											<?php } else { ?>
-												<option value="<?php echo $data['id'];?>">
-													<?php echo $data['name'];?>
-												</option>
-											}
-										<?php }} ?>
-									</select>
-								</div>
-							</div>
+                                <label class="col-lg-3 col-form-label form-control-label">Is Completed</label>
+                                <div class="col-lg-9">
+
+                                    <input type="checkbox"   name="done_flag" name="done_flag"
+                                           value="<?php echo $result['done_flag']; ?>"
+                                    >
+
+                                </div>
+                            </div>
+
 
                             <div class="form-group row">
 								<label class="col-lg-3 col-form-label form-control-label">Subject</label>
@@ -258,13 +274,22 @@ font-weight: 500;
                             </div>
 
 
+                            <div class="form-group row">
+                                <label class="col-lg-3 col-form-label form-control-label">Number of Lectures</label>
+                                <div class="col-lg-9">
+                                    <input class="form-control" name="lec_count" value="<?php echo $result['lecture_count'];?>" required>
+                                </div>
+                            </div>
+
+
 
                             <div class="form-group row">
                                 <label class="col-lg-3 col-form-label form-control-label">From date</label>
                                 <div class="col-lg-9">
                                     <input class="form-control" type="date" dataformatas="mm-dd-yyyy" id="from_date" name="fromdate"
                                            value="<?php echo $result['from_date'];?>"
-                                           required><br>
+                                           required>
+                                    <br>
                                 </div>
                             </div>
 
@@ -375,6 +400,12 @@ font-weight: 500;
                                 });
 
                             </script>
+
+
+
+
+
+
 
                         </form>
 					</div>
