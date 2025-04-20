@@ -8,16 +8,13 @@
 include 'include/connection.php';
 include 'image/baseurl.php';
 include 'utils/query.php';
-//include 'action/time.php';
-//define('img_content', $image_content);
-//define('img_chapter', $image_chapter);
+
 //define('img_author', $image_author);
 
 
 
  if (isset($_GET['getInstructorClasses'])){
 
-//    $userID = $_GET['requestParams'];
      $requestParams = isset($_GET['requestParams']) ? urldecode($_GET['requestParams']) : '{}';
 
      // Decode the JSON into an associative array
@@ -283,20 +280,8 @@ else if (isset($_POST['transferLectures'])) {
                 $result['err_no'] = 1;
                 $result['err_msg'] = "Error inserting into sub table: " . $conn->error;
             }
-            else {
-                $limitCheckQuery = $absentLimitQuery . "WHERE student_id = '".$studentId."' AND class_id = '".$classId."'";
-                $limitCheckResult =  mysqli_fetch_assoc(mysqli_query($conn, $limitCheckQuery));
-                if ($limitCheckResult){
-                    $stats = $limitCheckResult['is_active_status'];
-                    $std_id = $limitCheckResult['student_id'];
-                    $cls_id = $limitCheckResult['class_id'];
-                    $upd_query = "UPDATE tbl_class_students SET is_active_flag = '".$stats."' WHERE student_id = '".$std_id."' AND class_id = '".$cls_id."'";
-                    mysqli_query($conn, $upd_query);
-                }
 
-            }
-
-
+            checkActiveStudents($classId);
 
         }
 
@@ -327,6 +312,37 @@ else if (isset($_POST['transferLectures'])) {
 
 }
 
+
+function checkActiveStudents($classId){
+    $students_query = "SELECT * FROM tbl_class_students WHERE  class_id = '".$classId."'";
+    $sql_student = mysqli_query($conn, $students_query);
+
+    while ($students = mysqli_fetch_assoc($sql_student)) {
+
+        $cId = $students['class_id'];
+        $studentId =  $students['std_id'];
+
+
+        $limitCheckQuery = $absentLimitQuery . " WHERE student_id = '".$studentId."' AND class_id = '".$cId."'";
+        $limitCheckResult =  mysqli_fetch_assoc(mysqli_query($conn, $limitCheckQuery));
+        if ($limitCheckResult){
+            $stats = $limitCheckResult['is_active_status'];
+            $std_id = $limitCheckResult['student_id'];
+            $cls_id = $limitCheckResult['class_id'];
+            $upd_query = "UPDATE tbl_class_students SET is_active_flag = '".$stats."' WHERE student_id = '".$std_id."' AND class_id = '".$cls_id."'";
+            mysqli_query($conn, $upd_query);
+        }
+
+
+
+//        array_push($students_array, $s_object);
+    }
+
+
+
+
+
+}
 
 
 ?>
