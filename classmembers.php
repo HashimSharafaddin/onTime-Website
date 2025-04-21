@@ -1,57 +1,9 @@
 <?php include 'include/header.php';?>
 <?php include 'include/demo.php';?>
+<?php include 'utils/query.php';?>
 <?php
-$students_query = "SELECT * FROM (
-            SELECT
-                s.student_id,
-                s.student_acadimic_no,
-                s.is_active_flag,
-                st.std_name AS student_name,
-                c.id AS class_id,
-                c.subject_id,
-                SUM(CASE
-                    WHEN la.student_id IS NOT NULL THEN 1
-                    WHEN EXISTS (
-                        SELECT 1
-                        FROM tbl_excuses ex
-                        WHERE ex.student_id = s.student_id
-                          AND ex.lec_code = l.lec_code
-                          AND ex.approve_flag = 1
-                    ) THEN 0
-                    ELSE 0
-                END) AS present_count,
-                SUM(CASE
-                    WHEN la.student_id IS NULL AND NOT EXISTS (
-                        SELECT 1
-                        FROM tbl_excuses ex WHERE ex.student_id = s.student_id  AND ex.lec_code = l.lec_code  AND ex.approve_flag = 1
-                    ) THEN 
-                    (CASE
-                    WHEN l.class_id IS NULL THEN 0 ELSE 1 END )
-                    -- 1
-                    ELSE 0
-                END) AS absent_count,
-                SUM(CASE
-                    WHEN EXISTS (
-                        SELECT 1
-                        FROM tbl_excuses ex
-                        WHERE ex.student_id = s.student_id
-                          AND ex.lec_code = l.lec_code
-                          AND ex.approve_flag = 1
-                    ) THEN 1
-                    ELSE 0
-                END) AS excuse_count
-            FROM tbl_class_students s
-            JOIN tbl_class c ON c.id = s.class_id
-            LEFT JOIN tbl_lectures l ON l.class_id = c.id
-            JOIN tbl_student st ON st.id = s.student_id
-            LEFT JOIN tbl_lecture_dtl la ON la.student_id = s.student_id AND la.lec_code = l.lec_code
-            GROUP BY
-                s.student_id,
-                s.student_acadimic_no,
-                st.std_name,
-                c.id,
-                c.subject_id
-        ) AS sub ";
+
+
 ?>
 
 <body>
@@ -161,31 +113,6 @@ $students_query = "SELECT * FROM (
 
 
 
-
-                            <!--                            <div class="form-group row">-->
-<!--                                -->
-<!--                                <div class="form-group row">-->
-<!--                                    <label class="col-lg-3 col-form-label form-control-label">Time</label>-->
-<!--                                    <div class="col-lg-9">-->
-<!--                                        <input class="form-control" name="time"  value="--><?php //echo $result['from_time'] ?><!-- - --><?php //echo $result['to_time'] ?><!--" disabled>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-<!---->
-<!---->
-<!--                                <div class="form-group row">-->
-<!--                                    <label class="col-lg-3 col-form-label form-control-label">Time</label>-->
-<!--                                    <div class="col-lg-9">-->
-<!--                                        <input class="form-control" name="time"  value="--><?php //echo $result['from_time'] ?><!-- - --><?php //echo $result['to_time'] ?><!--" disabled>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-<!---->
-<!---->
-<!--                            </div>-->
-<!---->
-<!---->
-
-
-<!--                            <h3 style="margin-top: 30px; margin-bottom: 20px">Students ( --><?php //echo $result['students_count'];?><!-- )</h3>-->
                             <h3 style="margin-top: 30px; margin-bottom: 20px">Students</h3>
 
                             <div >
@@ -210,9 +137,10 @@ $students_query = "SELECT * FROM (
                                         <?php
 
                                         $id = $_GET['id'];
-                                        $students_query = $students_query . " WHERE class_id = '" .$id. "'";
+                                        $students_query = $class_students_query . " WHERE class_id = '" .$id. "'";
                                         $query_res = mysqli_query($conn, $students_query);
                                         while($row = mysqli_fetch_array($query_res))
+
                                         { ?>
 
                                             <tr>
@@ -235,9 +163,22 @@ $students_query = "SELECT * FROM (
                                                 </td>
 
 
-                                                <td><?php echo $row['present_count'] ?></td>
-                                                <td><?php echo $row['absent_count'] ?></td>
-                                                <td><?php echo $row['excuse_count'] ?></td>
+                                                <td><?php
+                                                    $present_perc =( ((int)$row['present_count']  / (int)$result['lecture_count'] ) *100);
+                                                    echo "".$row['present_count']."  (".$present_perc."%)";
+
+                                                    ?></td>
+
+                                                <td><?php
+                                                    $absent_perc =( ((int)$row['absent_count']  / (int)$result['lecture_count'] ) *100);
+                                                    echo "".$row['absent_count']."  (".$absent_perc."%)";
+                                                    ?></td>
+                                                <td><?php
+
+                                                    $excuse_perc =( ((int)$row['excuse_count']  / (int)$result['lecture_count'] ) *100);
+                                                    echo "".$row['excuse_count']."  (".$excuse_perc."%)";
+
+                                                    ?></td>
                                                 <td>
                                                     <a href="?std_id=<?php echo $row['student_id'];?> &id= <?php echo $_GET['id'];?>" class="btn btn-danger" style="margin-left: 10px;margin-right: 10px;"
                                                        onclick="return confirm('Are you sure you want to remove the student From class?')"><i class="fa fa-trash" title="Delete"></i></a>

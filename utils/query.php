@@ -47,6 +47,58 @@ $absentLimitQuery = "
 
 
 
+$class_students_query = "SELECT * FROM (
+            SELECT
+                s.student_id,
+                s.student_acadimic_no,
+                s.is_active_flag,
+                st.std_name AS student_name,
+                c.id AS class_id,
+                c.subject_id,
+                SUM(CASE
+                    WHEN la.student_id IS NOT NULL THEN 1
+                    WHEN EXISTS (
+                        SELECT 1
+                        FROM tbl_excuses ex
+                        WHERE ex.student_id = s.student_id
+                          AND ex.lec_code = l.lec_code
+                          AND ex.approve_flag = 1
+                    ) THEN 0
+                    ELSE 0
+                END) AS present_count,
+                SUM(CASE
+                    WHEN la.student_id IS NULL AND NOT EXISTS (
+                        SELECT 1
+                        FROM tbl_excuses ex WHERE ex.student_id = s.student_id  AND ex.lec_code = l.lec_code  AND ex.approve_flag = 1
+                    ) THEN 
+                    (CASE
+                    WHEN l.class_id IS NULL THEN 0 ELSE 1 END )
+                    -- 1
+                    ELSE 0
+                END) AS absent_count,
+                SUM(CASE
+                    WHEN EXISTS (
+                        SELECT 1
+                        FROM tbl_excuses ex
+                        WHERE ex.student_id = s.student_id
+                          AND ex.lec_code = l.lec_code
+                          AND ex.approve_flag = 1
+                    ) THEN 1
+                    ELSE 0
+                END) AS excuse_count
+            FROM tbl_class_students s
+            JOIN tbl_class c ON c.id = s.class_id
+            LEFT JOIN tbl_lectures l ON l.class_id = c.id
+            JOIN tbl_student st ON st.id = s.student_id
+            LEFT JOIN tbl_lecture_dtl la ON la.student_id = s.student_id AND la.lec_code = l.lec_code
+            GROUP BY
+                s.student_id,
+                s.student_acadimic_no,
+                st.std_name,
+                c.id,
+                c.subject_id
+        ) AS sub ";
+
 
 
 
