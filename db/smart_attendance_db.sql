@@ -318,6 +318,27 @@ INSERT INTO `tbl_subject` (`id`, `sbj_name`, `sbj_code`, `major_id`, `created_us
 (1, 'Arabic1', 'ARLNG', 3, 1, '2024-12-25 14:56:28'),
 (2, 'my subject', 'MSBJ', 2, 1, '2024-12-26 21:20:50');
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tbl_excuses`
+--
+
+CREATE TABLE `tbl_excuses` (
+  `id` int(11) NOT NULL,
+  `code` varchar(255) NOT NULL,
+  `academic_no` int(11) DEFAULT NULL,
+  `student_id` int(11) DEFAULT NULL,
+  `class_id` int(11) DEFAULT NULL,
+  `lec_id` int(11) DEFAULT NULL,
+  `lec_code` varchar(222) DEFAULT NULL,
+  `title` text NOT NULL,
+  `body` text NOT NULL,
+  `img_name` text NOT NULL,
+  `approve_flag` int(11) NOT NULL DEFAULT 0,
+  `create_date` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 --
 -- Indexes for dumped tables
 --
@@ -419,6 +440,16 @@ ALTER TABLE `tbl_subject`
   ADD KEY `created_user` (`created_user`);
 
 --
+-- Indexes for table `tbl_excuses`
+--
+ALTER TABLE `tbl_excuses`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `code` (`code`),
+  ADD KEY `student_id` (`student_id`),
+  ADD KEY `class_id` (`class_id`),
+  ADD KEY `lec_id` (`lec_id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -495,6 +526,12 @@ ALTER TABLE `tbl_subject`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
+-- AUTO_INCREMENT for table `tbl_excuses`
+--
+ALTER TABLE `tbl_excuses`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- Constraints for dumped tables
 --
 
@@ -569,6 +606,14 @@ ALTER TABLE `tbl_student`
 ALTER TABLE `tbl_subject`
   ADD CONSTRAINT `tbl_subject_ibfk_1` FOREIGN KEY (`major_id`) REFERENCES `tbl_major` (`id`),
   ADD CONSTRAINT `tbl_subject_ibfk_2` FOREIGN KEY (`created_user`) REFERENCES `tbl_admin` (`id`);
+
+--
+-- Constraints for table `tbl_excuses`
+--
+ALTER TABLE `tbl_excuses`
+  ADD CONSTRAINT `tbl_excuses_ibfk_1` FOREIGN KEY (`student_id`) REFERENCES `tbl_student` (`id`),
+  ADD CONSTRAINT `tbl_excuses_ibfk_2` FOREIGN KEY (`class_id`) REFERENCES `tbl_class` (`id`),
+  ADD CONSTRAINT `tbl_excuses_ibfk_3` FOREIGN KEY (`lec_id`) REFERENCES `tbl_lectures` (`id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

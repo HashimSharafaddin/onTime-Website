@@ -13,8 +13,10 @@
 
                     <div class="card-header">
                         <div class="row" style="justify-content: space-between; padding: 20px">
-                            <h4>Students</h4>
-                            <button onclick="window.location.href='studentinfo.php'"  class="btn btn-primary">Add Student</button>
+                            <h4><i class="fa fa-users"></i> Students Management</h4>
+                            <button onclick="window.location.href='studentinfo.php'"  class="btn btn-primary">
+                                <i class="fa fa-user-plus"></i> Add Student
+                            </button>
                         </div>
 
                     </div>
@@ -42,13 +44,13 @@
 								<thead class="thead-light">
 								<tr>
 
-                                    <th scope="col">#</th>
-                                    <th scope="col">Name</th>
-                                    <th scope="col">Academic Number</th>
-                                    <th scope="col">College</th>
-                                    <th scope="col">Major</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Action</th>
+                                    <th scope="col"><i class="fa fa-hashtag"></i> #</th>
+                                    <th scope="col"><i class="fa fa-user"></i> Name</th>
+                                    <th scope="col"><i class="fa fa-id-card"></i> Academic Number</th>
+                                    <th scope="col"><i class="fa fa-building"></i> College</th>
+                                    <th scope="col"><i class="fa fa-graduation-cap"></i> Major</th>
+                                    <th scope="col"><i class="fa fa-info-circle"></i> Status</th>
+                                    <th scope="col"><i class="fa fa-cog"></i> Actions</th>
 
 								</tr>
 								</thead>
@@ -69,23 +71,42 @@
                                             <td>
 												<?php
 													if($row['is_active']=="1"){?>
-                                                        <span class="badge badge-success-lighten" style="color: #0acf97; background-color: rgba(10,207,151,.18);">Active</span>
+                                                        <span class="badge badge-success-lighten" style="color: #0acf97; background-color: rgba(10,207,151,.18);">
+                                                            <i class="fa fa-check-circle"></i> Active
+                                                        </span>
 													<?php }
 
                                                     else if($row['is_active'] =="2"){?>
-														<span class="badge badge-dark-lighten" style="color: #000000; background-color: rgba(49,58,70,.18);">Not active</span>
+														<span class="badge badge-dark-lighten" style="color: #000000; background-color: rgba(49,58,70,.18);">
+                                                            <i class="fa fa-times-circle"></i> Not active
+                                                        </span>
 													<?php }
 
 												?>
                                             </td>
 
 											<td>
-                                                <a href="studentinfo.php?id=<?php echo $row['id'];?>" class="btn btn-success" style="margin: 5px;"><i class="fa fa-edit"></i></a>
+                                                <a href="studentinfo.php?id=<?php echo $row['id'];?>" 
+                                                   class="btn btn-success btn-sm" 
+                                                   style="margin: 2px;"
+                                                   title="Edit Student">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
 
-                                                <a href="studentreport.php?id=<?php echo $row['id'];?>" class="btn btn-primary" style="margin:5px;"><i class="fa fa-file"></i></a>
+                                                <a href="studentreport.php?id=<?php echo $row['id'];?>" 
+                                                   class="btn btn-primary btn-sm" 
+                                                   style="margin:2px;"
+                                                   title="View Report">
+                                                    <i class="fa fa-file-alt"></i>
+                                                </a>
 
-
-                                                <a href="?id_user=<?php echo $row['id'];?>" class="btn btn-danger" style="margin: 5px;" onclick="return confirm('Are you sure you want to delete this student?')"><i class="fa fa-trash"></i></a>
+                                                <a href="?id_user=<?php echo $row['id'];?>" 
+                                                   class="btn btn-danger btn-sm" 
+                                                   style="margin: 2px;" 
+                                                   onclick="return confirm('Are you sure you want to delete this student?')"
+                                                   title="Delete Student">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
 
 
 
@@ -104,6 +125,6 @@
 </div>
 
 </div>
-<?php //include 'include/footer.php';?>
+<?php include 'include/footer.php';?>
 </body>
 </html>

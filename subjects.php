@@ -14,11 +14,12 @@
 
 
                     <div class="card-header">
-                        <div class="row" style="justify-content: space-between; padding: 20px">
-                            <h4>Subjects</h4>
-                            <button onclick="window.location.href='subjectdetails.php'"  class="btn btn-primary">Add Subject</button>
+                        <div class="row" style="justify-content: space-between; align-items: center; margin: 0;">
+                            <h4><i class="fa fa-book"></i> Subjects Management</h4>
+                            <button onclick="window.location.href='subjectdetails.php'"  class="btn btn-primary">
+                                <i class="fa fa-plus-circle"></i> Add Subject
+                            </button>
                         </div>
-
                     </div>
 
 
@@ -41,14 +42,12 @@
 							<table id="userList" class="table table-bordered table-hover table-striped">
 								<thead class="thead-light">
 								<tr>
-
-                                    <th scope="col">#</th>
-                                    <th scope="col">Subject name</th>
-                                    <th scope="col">Subject Code</th>
-                                    <th scope="col">College</th>
-                                    <th scope="col">Major</th>
-                                    <th scope="col">Action</th>
-
+                                    <th scope="col"><i class="fa fa-hashtag"></i> #</th>
+                                    <th scope="col"><i class="fa fa-book"></i> Subject Name</th>
+                                    <th scope="col"><i class="fa fa-code"></i> Subject Code</th>
+                                    <th scope="col"><i class="fa fa-building"></i> College</th>
+                                    <th scope="col"><i class="fa fa-graduation-cap"></i> Major</th>
+                                    <th scope="col"><i class="fa fa-cog"></i> Actions</th>
 								</tr>
 								</thead>
 								<tbody>
@@ -65,9 +64,18 @@
 											<td><?php echo $row['c_name']; ?></td>
 											<td><?php echo $row['m_name']; ?></td>
 
-											<td>
-                                                <a href="subjectdetails.php?id=<?php echo $row['id'];?>" class="btn btn-success" style="margin: 5px;"><i class="fa fa-edit"></i></a>
-                                                <a href="?id_sbj=<?php echo $row['id'];?>" class="btn btn-danger" style="margin: 5px;" onclick="return confirm('Are you sure you want to delete this subject?')"><i class="fa fa-trash"></i></a>
+											<td class="table-actions">
+                                                <a href="subjectdetails.php?id=<?php echo $row['id'];?>" 
+                                                   class="btn btn-success btn-sm" 
+                                                   title="Edit Subject">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
+                                                <a href="?id_sbj=<?php echo $row['id'];?>" 
+                                                   class="btn btn-danger btn-sm" 
+                                                   onclick="return confirm('Are you sure you want to delete this subject?')"
+                                                   title="Delete Subject">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
 											</td>
 											</tr>
 										<?php }
@@ -81,6 +89,6 @@
 		</div>
 	</div>
 </div>
-<?php //include 'include/footer.php';?>
+<?php include 'include/footer.php';?>
 </body>
 </html>

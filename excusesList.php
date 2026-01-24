@@ -16,10 +16,9 @@
 				<div class="card">
 
                     <div class="card-header">
-                        <div class="row" style="justify-content: space-between; padding: 20px">
-                            <h4>Excuses</h4>
+                        <div class="row" style="justify-content: space-between; align-items: center; margin: 0;">
+                            <h4><i class="fa fa-file-text"></i> Excuses Management</h4>
                         </div>
-
                     </div>
 
 
@@ -29,15 +28,13 @@
 							<table id="userList" class="table table-bordered table-hover table-striped">
 								<thead class="thead-light">
 								<tr>
-
-                                    <th scope="col">Student</th>
-                                    <th scope="col">Class</th>
-                                    <th scope="col">Lecture Date</th>
-                                    <th scope="col">Reason of Excuse</th>
-                                    <th scope="col">Add Date</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Action</th>
-
+                                    <th scope="col"><i class="fa fa-user"></i> Student</th>
+                                    <th scope="col"><i class="fa fa-book"></i> Class</th>
+                                    <th scope="col"><i class="fa fa-calendar"></i> Lecture Date</th>
+                                    <th scope="col"><i class="fa fa-comment"></i> Reason of Excuse</th>
+                                    <th scope="col"><i class="fa fa-clock"></i> Add Date</th>
+                                    <th scope="col"><i class="fa fa-info-circle"></i> Status</th>
+                                    <th scope="col"><i class="fa fa-cog"></i> Actions</th>
 								</tr>
 								</thead>
 								<tbody>
@@ -64,23 +61,29 @@
                                             <td>
                                                 <?php
                                                 if($row['approve_flag']=="1"){?>
-                                                    <span class="badge badge-success-lighten" style="color: #0acf97; background-color: rgba(10,207,151,.18);">Approved</span>
+                                                    <span class="badge badge-success-lighten">
+                                                        <i class="fa fa-check-circle"></i> Approved
+                                                    </span>
                                                 <?php }
-
                                                 else if($row['approve_flag'] =="2"){?>
-                                                    <span class="badge badge-dark-lighten" style="color: #FFFFFF; background-color: red;">Reject</span>
+                                                    <span class="badge badge-danger-lighten">
+                                                        <i class="fa fa-times-circle"></i> Rejected
+                                                    </span>
                                                 <?php }
-
                                                 else if($row['approve_flag'] =="0"){?>
-                                                    <span class="badge badge-dark-lighten" style="color: #000000; background-color: rgba(49,58,70,.18);">New</span>
+                                                    <span class="badge badge-warning-lighten">
+                                                        <i class="fa fa-clock"></i> New
+                                                    </span>
                                                 <?php }
-
                                                 ?>
                                             </td>
 
-											<td>
-                                                <a href="excuseDetails.php?id=<?php echo $row['id'];?>" class="btn btn-success" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-edit" title="Edit"></i></a>
-
+											<td class="table-actions">
+                                                <a href="excuseDetails.php?id=<?php echo $row['id'];?>" 
+                                                   class="btn btn-success btn-sm" 
+                                                   title="View/Edit Excuse">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
 											</td>
 											</tr>
 										<?php }
@@ -94,6 +97,6 @@
 		</div>
 	</div>
 </div>
-<?php //include 'include/footer.php';?>
+<?php include 'include/footer.php';?>
 </body>
 </html>

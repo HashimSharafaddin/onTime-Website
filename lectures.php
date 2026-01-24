@@ -9,8 +9,7 @@
 				<div class="card">
 
                     <div class="card-header">
-                        <h4>Lectures</h4>
-<!--                        <a href="classinfo.php">Add Class</a>-->
+                        <h4><i class="fa fa-list-alt"></i> Lectures</h4>
                     </div>
 
 
@@ -21,15 +20,14 @@
 								<thead class="thead-light">
 								<tr>
 
-                                    <th scope="col">Subject</th>
-                                    <th scope="col">Date</th>
-                                    <th scope="col">Classroom</th>
-                                    <th scope="col">Instructor</th>
-<!--                                    <th scope="col">Students count</th>-->
-                                    <th scope="col">Presents</th>
-                                    <th scope="col">Excuses</th>
-                                    <th scope="col">Absents</th>
-                                    <th scope="col">Action</th>
+                                    <th scope="col"><i class="fa fa-book"></i> Subject</th>
+                                    <th scope="col"><i class="fa fa-calendar"></i> Date</th>
+                                    <th scope="col"><i class="fa fa-door-open"></i> Classroom</th>
+                                    <th scope="col"><i class="fa fa-chalkboard-teacher"></i> Instructor</th>
+                                    <th scope="col"><i class="fa fa-check-circle"></i> Presents</th>
+                                    <th scope="col"><i class="fa fa-file-text"></i> Excuses</th>
+                                    <th scope="col"><i class="fa fa-times-circle"></i> Absents</th>
+                                    <th scope="col"><i class="fa fa-cog"></i> Actions</th>
 
 								</tr>
 								</thead>
@@ -68,7 +66,12 @@
 
 
 											<td>
-                                                <a href="lecturestudents.php?lec_code=<?php echo $row['lec_code'];?>" class="btn btn-primary" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-list"></i></a>
+                                                <a href="lecturestudents.php?lec_code=<?php echo htmlspecialchars($row['lec_code']);?>" 
+                                                   class="btn btn-primary btn-sm" 
+                                                   style="margin: 2px;"
+                                                   title="View Students">
+                                                    <i class="fa fa-list"></i> View Students
+                                                </a>
                                             </td>
 											</tr>
 										<?php }

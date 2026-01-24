@@ -9,8 +9,9 @@
 			<div role="tabpanel">
 				<div class="card">
                     <div class="card-header">
-                        <h4>Lecture report</h4>
-
+                        <div class="row" style="justify-content: space-between; align-items: center; margin: 0;">
+                            <h4><i class="fa fa-list-alt"></i> Lecture Attendance Report</h4>
+                        </div>
                     </div>
 
 
@@ -19,13 +20,11 @@
 							<table id="userList" class="table table-bordered table-hover table-striped">
 								<thead class="thead-light">
 								<tr>
-
-                                    <th scope="col">Name</th>
-                                    <th scope="col">Academic Number</th>
-                                    <th scope="col">Date</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Action</th>
-
+                                    <th scope="col"><i class="fa fa-user"></i> Name</th>
+                                    <th scope="col"><i class="fa fa-id-card"></i> Academic Number</th>
+                                    <th scope="col"><i class="fa fa-calendar"></i> Date</th>
+                                    <th scope="col"><i class="fa fa-info-circle"></i> Status</th>
+                                    <th scope="col"><i class="fa fa-cog"></i> Actions</th>
 								</tr>
 								</thead>
 								<tbody>
@@ -77,22 +76,29 @@
                                             <td>
                                                 <?php
                                                 if($row['present_flag']=="1"){?>
-                                                    <span class="badge badge-success-lighten" style="color: lightgreen; background-color: #979797; padding: 8px; font-size: 15px">Present</span>
+                                                    <span class="badge badge-success-lighten">
+                                                        <i class="fa fa-check-circle"></i> Present
+                                                    </span>
                                                 <?php }
-
                                                 else if($row['present_flag'] =="2"){?>
-                                                    <span class="badge badge-dark-lighten" style="color: #00a1dc; background-color: #979797; padding: 8px; font-size: 15px" >Excuse</span>
+                                                    <span class="badge badge-info-lighten">
+                                                        <i class="fa fa-file-text"></i> Excused
+                                                    </span>
                                                 <?php }
-
                                                 else if($row['present_flag'] =="0"){?>
-                                                    <span class="badge badge-dark-lighten" style="color: red; background-color: #979797; padding: 8px; font-size: 15px" >Absent</span>
+                                                    <span class="badge badge-danger-lighten">
+                                                        <i class="fa fa-times-circle"></i> Absent
+                                                    </span>
                                                 <?php }
-
                                                 ?>
                                             </td>
 
-											<td>
-                                                <a href="studentreport.php?id=<?php echo $row['student_id'];?>" class="btn btn-success" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-eye"></i></a>
+											<td class="table-actions">
+                                                <a href="studentreport.php?id=<?php echo $row['student_id'];?>" 
+                                                   class="btn btn-primary btn-sm" 
+                                                   title="View Student Report">
+                                                    <i class="fa fa-eye"></i>
+                                                </a>
 											</td>
 											</tr>
 										<?php }

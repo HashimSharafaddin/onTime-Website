@@ -4,12 +4,15 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
 	<title>On Time attendance</title>
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+	<!-- Favicon -->
+	<link rel="icon" type="image/png" href="assets/img/app_icon.png">
+	<link rel="apple-touch-icon" href="assets/img/app_icon.png">
+	<!-- jQuery (single, full build) -->
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
-	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-	<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+	<!-- Popper + Bootstrap JS -->
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
 	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/solid.css">
 	<script src="https://use.fontawesome.com/releases/v5.0.7/js/all.js"></script>
 	<script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
@@ -18,9 +21,12 @@
 	<link rel="stylesheet" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap4.min.css">
 	<link href="assets/dataTables/dataTables.bootstrap.css" rel="stylesheet" />
 	<link rel="stylesheet" href="assets/css/bootstrap-fileupload.min.css" />
-	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
 	<link rel="stylesheet" type="text/css" href="assets/css/styles.css"/>
+	<link rel="stylesheet" type="text/css" href="assets/css/custom.css"/>
+	<!-- Select2 CSS -->
+	<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+	<link href="https://cdn.jsdelivr.net/npm/@ttskch/select2-bootstrap4-theme@1.5.2/dist/select2-bootstrap4.min.css" rel="stylesheet" />
 
 
 
@@ -186,11 +192,30 @@
         color: white;
         font-size: 24px;
         min-width: 45px;
+        transition: transform 0.2s ease;
+    }
+    
+    nav .menu-items li a:hover ion-icon {
+        transform: scale(1.1);
     }
 
     nav .menu-items li a .links {
         font-size: 18px;
         color: white;
+        transition: padding-left 0.2s ease;
+    }
+    
+    nav .menu-items li a:hover .links {
+        padding-left: 5px;
+    }
+    
+    nav .menu-items li a {
+        transition: background-color 0.2s ease;
+    }
+    
+    nav .menu-items li a:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
     }
 
     nav .menu-items li.active a {
@@ -224,10 +249,12 @@
 
     nav .menu-items li.active a .links {
         color: #1891d1;
+        font-weight: 600;
     }
 
     nav .menu-items li.active a ion-icon {
         color: #1891d1;
+        transform: scale(1.1);
     }
 
 

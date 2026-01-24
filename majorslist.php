@@ -17,24 +17,46 @@
 
 
                     <div class="card-header">
-                        <div class="row" style="justify-content: space-between; padding: 20px">
-                            <h4>Majors</h4>
-                            <button onclick="window.location.href='addmajor.php'"  class="btn btn-primary">Add majors</button>
+                        <div class="row" style="justify-content: space-between; align-items: center; margin: 0;">
+                            <h4><i class="fa fa-graduation-cap"></i> Majors Management</h4>
+                            <button onclick="window.location.href='addmajor.php'"  class="btn btn-primary">
+                                <i class="fa fa-plus-circle"></i> Add Major
+                            </button>
                         </div>
-
                     </div>
 
 
 					<div class="card-body">
+                        <?php
+                        // Display success/error messages
+                        if (isset($_SESSION['success_msg'])) {
+                            echo '<div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <i class="fa fa-check-circle"></i> ' . htmlspecialchars($_SESSION['success_msg']) . '
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                  </div>';
+                            unset($_SESSION['success_msg']);
+                        }
+                        if (isset($_SESSION['error_msg'])) {
+                            echo '<div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    <i class="fa fa-exclamation-circle"></i> ' . htmlspecialchars($_SESSION['error_msg']) . '
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                  </div>';
+                            unset($_SESSION['error_msg']);
+                        }
+                        ?>
 						<div class="table-responsive">
 							<table id="userList" class="table table-bordered table-hover table-striped">
 								<thead class="thead-light">
 								<tr>
-									<th scope="col">#</th>
-									<th scope="col">Name</th>
-									<th scope="col">Code</th>
-									<th scope="col">College</th>
-									<th scope="col">Action</th>
+									<th scope="col"><i class="fa fa-hashtag"></i> #</th>
+									<th scope="col"><i class="fa fa-graduation-cap"></i> Name</th>
+									<th scope="col"><i class="fa fa-code"></i> Code</th>
+									<th scope="col"><i class="fa fa-building"></i> College</th>
+									<th scope="col"><i class="fa fa-cog"></i> Actions</th>
 								</tr>
 								</thead>
 								<tbody>
@@ -49,39 +71,58 @@
 											<td><?php echo $row['c_name']; ?></td>
 
 
-											<td>
+											<td class="table-actions">
 												<?php 
 													if ($demoOrLive == "1") { ?>
-														<a href="editmajor.php?edit_pack=<?php echo $row['id'];?>" class="btn btn-success"><i class="fa fa-edit"></i></a>
+														<a href="editmajor.php?edit_pack=<?php echo $row['id'];?>" 
+														   class="btn btn-success btn-sm" 
+														   title="Edit Major">
+															<i class="fa fa-edit"></i>
+														</a>
 												<?php } else {?>
-														<a href="#view/" class="btn btn-success"><i class="fa fa-edit"></i></a>
+														<a href="#view/" class="btn btn-success btn-sm" title="Edit Major">
+															<i class="fa fa-edit"></i>
+														</a>
 												<?php } ?>
-												&ensp;
+												
 												<?php
 													if($row['status']=="0"){?>
-
-														<span class="badge badge-success-lighten" style="color: #0acf97; background-color: rgba(10,207,151,.18);">Disabled</span>
+														<span class="badge badge-success-lighten">
+															<i class="fa fa-ban"></i> Disabled
+														</span>
 													<?php }
-
                                                     else { ?>
                                                         <?php
 															if ($demoOrLive == "1") { ?>
-																<a href="subjectdetails.php" class="btn btn-info"><i class="fa fa-plus"></i></a>
+																<a href="subjectdetails.php" 
+																   class="btn btn-info btn-sm" 
+																   title="Add Subject">
+																	<i class="fa fa-plus"></i>
+																</a>
                                                             <?php }
-
                                                             else {?>
-																<a href="#view/" class="btn btn-info"><i class="fa fa-plus"></i></a>
-
+																<a href="#view/" class="btn btn-info btn-sm" title="Add Subject">
+																	<i class="fa fa-plus"></i>
+																</a>
                                                             <?php } ?>
-
                                                     <?php }
 												?>
-												&ensp;
+												
 												<?php 
 													if ($demoOrLive == "1") { ?>
-														<a href="action/delete_major.php?major_id=<?php echo $row['id'];?>" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this news?')"><i class="fa fa-trash"></i></a>
+														<a href="action/delete_major.php?major_id=<?php echo $row['id'];?>" 
+														   class="btn btn-danger btn-sm" 
+														   onclick="return confirm('Are you sure you want to delete this major?')"
+														   title="Delete Major">
+															<i class="fa fa-trash"></i>
+														</a>
 												<?php } else {?>
-														<a href="#view/" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this Ebook?')"><i class="fa fa-trash"></i></a>
+														<a href="#view/" 
+														   class="btn btn-danger btn-sm" 
+														   onclick="return confirm('Are you sure you want to delete this major?')"
+														   title="Delete Major">
+															<i class="fa fa-trash"></i>
+														</a>
 												<?php } ?>
 											</td>
 											</tr>

@@ -80,15 +80,16 @@
 										$cat_sel_equals = mysqli_query($conn, "SELECT * FROM tbl_course WHERE id_packs = '".$id."'");
 										$data_name = mysqli_fetch_assoc($cat_sel_equals);
 									?>
-									<select name="category" class="form-control" required>
+									<select name="category" class="form-control select2-search" required>
+										<option value="">Select a Category</option>
 										<?php while ($data = mysqli_fetch_assoc($cat_sel)) {
 											if ($data['cat_id'] == $data_name['category']) {?>
-												<option selected="<?php echo $data_name['category'];?>" value="<?php echo $data['cat_id'];?>">
-													<?php echo $data['cat_name'];?>
+												<option selected value="<?php echo $data['cat_id'];?>">
+													<?php echo htmlspecialchars($data['cat_name']);?>
 												</option>
 											<?php } else { ?>
 												<option value="<?php echo $data['cat_id'];?>">
-													<?php echo $data['cat_name'];?>
+													<?php echo htmlspecialchars($data['cat_name']);?>
 												</option>
 											}
 										<?php }} ?>
@@ -105,15 +106,16 @@
 										$cat_sel_equals = mysqli_query($conn, "SELECT * FROM tbl_course WHERE id_packs = '".$id."'");
 										$data_name = mysqli_fetch_assoc($cat_sel_equals);
 									?>
-									<select name="author" class="form-control" required>
+									<select name="author" class="form-control select2-search" required>
+										<option value="">Select an Author</option>
 										<?php while ($data = mysqli_fetch_assoc($cat_sel)) {
 											if ($data['id_author'] == $data_name['author']) {?>
-												<option selected="<?php echo $data_name['author'];?>" value="<?php echo $data['id_author'];?>">
-													<?php echo $data['name_author'];?>
+												<option selected value="<?php echo $data['id_author'];?>">
+													<?php echo htmlspecialchars($data['name_author']);?>
 												</option>
 											<?php } else { ?>
 												<option value="<?php echo $data['id_author'];?>">
-													<?php echo $data['name_author'];?>
+													<?php echo htmlspecialchars($data['name_author']);?>
 												</option>
 											}
 										<?php }} ?>
@@ -176,6 +178,6 @@
 		</div>
 	</div>
 </div>
-<?php //include 'include/footer.php';?>
+<?php include 'include/footer.php';?>
 </body>
 </html>

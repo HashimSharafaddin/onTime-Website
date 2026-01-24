@@ -12,7 +12,7 @@
 			<div role="tabpanel">
 				<div class="card">
 					<div class="card-header">
-						<h4>Semester Info</h4>
+						<h4><i class="fa fa-calendar-alt"></i> Semester Information</h4>
 					</div>
 					<div class="card-body">
 
@@ -54,41 +54,49 @@
                         ?>
 
 
-                        <form class="form" style="padding-right: 20%;padding-left: 20%;" role="form" method="post" enctype="multipart/form-data">
-
-
+                        <form class="form" style="padding: 20px 15%;" role="form" method="post" enctype="multipart/form-data">
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Name</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-tag"></i> Name
+								</label>
                                 <div class="col-lg-9">
-                                    <input class="form-control" name="s_name" value="<?php echo $result['s_name'];?>" required>
+                                    <input class="form-control" name="s_name" value="<?php echo htmlspecialchars($result['s_name']);?>" required>
                                 </div>
                             </div>
 
-
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">From date</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-calendar-alt"></i> From Date
+								</label>
                                 <div class="col-lg-9">
                                     <input class="form-control" type="date" dataformatas="mm-dd-yyyy" id="from_date" name="fromdate"
-                                           value="<?php echo $result['from_date'];?>"
-                                           required><br>
+                                           value="<?php echo htmlspecialchars($result['from_date']);?>"
+                                           required>
                                 </div>
                             </div>
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">To date</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-calendar-alt"></i> To Date
+								</label>
                                 <div class="col-lg-9">
                                     <input class="form-control" type="date" dataformatas="mm-dd-yyyy" id="to_date" name="todate"
-                                           value="<?php echo $result['to_date'];?>"
-                                           required><br>
+                                           value="<?php echo htmlspecialchars($result['to_date']);?>"
+                                           required>
                                 </div>
                             </div>
 
 
 
 							<div class="form-group row">
-								<div class="col-lg-12 text-center">
-                                    <button id="myButton" type="submit" name="submit" class="btn btn-primary" value="Save">Save</button>
+								<div class="col-lg-12 text-center" style="margin-top: 30px;">
+                                    <button id="myButton" type="submit" name="submit" class="btn btn-primary">
+										<i class="fa fa-save"></i> Save Semester
+									</button>
+									<a href="semesters.php" class="btn btn-secondary" style="margin-left: 10px;">
+										<i class="fa fa-times"></i> Cancel
+									</a>
                                 </div>
 							</div>
 
@@ -101,6 +109,6 @@
 		</div>
 	</div>
 </div>
-<?php //include 'include/footer.php';?>
+<?php include 'include/footer.php';?>
 </body>
 </html>

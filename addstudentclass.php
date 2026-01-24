@@ -8,7 +8,7 @@
 			<div role="tabpanel">
 				<div class="card">
 					<div class="card-header">
-						<h4>Add Student to class</h4>
+						<h4><i class="fa fa-user-plus"></i> Add Student to Class</h4>
 					</div>
 					<div class="card-body">
 
@@ -52,38 +52,42 @@
 
 
 
-                        <form class="form" style="padding-right: 20%;padding-left: 20%;" role="form" method="post" enctype="multipart/form-data">
+                        <form class="form" style="padding: 20px 15%;" role="form" method="post" enctype="multipart/form-data">
 
 
                             <div class="form-group row">
-								<label class="col-lg-3 col-form-label form-control-label">Subject name</label>
+								<label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-book"></i> Subject Name
+								</label>
 								<div class="col-lg-9">
-									<input class="form-control" name="name"  value="<?php echo $result['sbj_name'];?>" disabled>
+									<input class="form-control" name="name"  value="<?php echo htmlspecialchars($result['sbj_name']);?>" disabled>
 								</div>
 							</div>
 
-
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Instructor</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-chalkboard-teacher"></i> Instructor
+								</label>
                                 <div class="col-lg-9">
-                                    <input class="form-control" name="inst_name"  value="<?php echo $result['inst_name'];?>" disabled>
+                                    <input class="form-control" name="inst_name"  value="<?php echo htmlspecialchars($result['inst_name']);?>" disabled>
                                 </div>
                             </div>
 
-
                             <div class="form-group row">
-								<label class="col-lg-3 col-form-label form-control-label">Days</label>
+								<label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-calendar-week"></i> Days
+								</label>
 								<div class="col-lg-9">
-									<input class="form-control" name="days"  value="<?php echo $result['days'];?>" disabled>
+									<input class="form-control" name="days"  value="<?php echo htmlspecialchars($result['days']);?>" disabled>
 								</div>
 							</div>
 
-
-
                             <div class="form-group row">
-								<label class="col-lg-3 col-form-label form-control-label">Time</label>
+								<label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-clock"></i> Time
+								</label>
 								<div class="col-lg-9">
-									<input class="form-control" name="time"  value="<?php echo $result['from_time'] ?> - <?php echo $result['to_time'] ?>" disabled>
+									<input class="form-control" name="time"  value="<?php echo htmlspecialchars($result['from_time']); ?> - <?php echo htmlspecialchars($result['to_time']); ?>" disabled>
 								</div>
 							</div>
 
@@ -96,7 +100,9 @@
                             ?>
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Major</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-graduation-cap"></i> Major
+								</label>
                                 <div class="col-lg-9">
                                     <?php
                                     include 'include/connection.php';
@@ -104,18 +110,15 @@
                                     $cat_sel = mysqli_query($conn, $cat_que);
                                     $selectedCollegeId = isset($result['major_id']) ? $result['major_id'] : null;
                                     ?>
-                                    <select name="college" id="collegeSelect" class="form-control"
-
+                                    <select name="college" id="collegeSelect" class="form-control select2-search"
                                     <?php echo $college_required; ?>
-                                    <!--                                            required-->
-
                                     >
                                     <option value="">Select a Major</option>
                                     <?php while ($data = mysqli_fetch_assoc($cat_sel)) { ?>
                                         <option value="<?php echo $data['id']; ?>"
                                             <?php echo $data['id'] == $selectedCollegeId ? 'selected' : ''; ?>
                                         >
-                                            <?php echo $data['m_name']; ?>
+                                            <?php echo htmlspecialchars($data['m_name']); ?> (<?php echo htmlspecialchars($data['code']); ?>)
                                         </option>
                                     <?php } ?>
                                     </select>
@@ -128,9 +131,11 @@
 
                             <!---->
                             <div class="form-group row" >
-                                <label class="col-lg-3 col-form-label form-control-label">Student</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-user"></i> Student
+								</label>
                                 <div class="col-lg-9">
-                                    <select name="students" id="studentSelect" class="form-control"
+                                    <select name="students" id="studentSelect" class="form-control select2-search"
                                     <?php echo $college_required; ?>
                                     >
                                     <option value="">Select a Student</option>
@@ -140,40 +145,62 @@
 
 
                             <script>
+                                $(document).ready(function() {
+                                    // Initialize Select2 on major and student selects
+                                    $('#collegeSelect, #studentSelect').select2({
+                                        theme: 'bootstrap-5',
+                                        width: '100%',
+                                        placeholder: function() {
+                                            return $(this).find('option[value=""]').text() || 'Select an option';
+                                        },
+                                        allowClear: true
+                                    });
 
-                                document.getElementById('collegeSelect').addEventListener('change', function () {
-                                    const collegeId = this.value;
-                                    const majorSelect = document.getElementById('studentSelect');
-
-                                    if (collegeId) {
-                                        fetch(`get_students_by_major.php?m_id=${collegeId}`)
-                                            .then(response => response.json())
-                                            .then(data => {
-                                                // Clear current options
-                                                majorSelect.innerHTML = '<option value="">Select a student</option>';
-
-                                                // Populate new options
-                                                data.forEach(students => {
-                                                    const option = document.createElement('option');
-                                                    option.value = students.id;
-                                                    option.textContent = students.std_name;
-                                                    majorSelect.appendChild(option);
+                                    // Handle major change
+                                    $('#collegeSelect').on('change', function () {
+                                        const majorId = $(this).val();
+                                        const studentSelect = $('#studentSelect');
+                                        
+                                        if (majorId) {
+                                            fetch(`get_students_by_major.php?m_id=${majorId}`)
+                                                .then(response => response.json())
+                                                .then(data => {
+                                                    studentSelect.empty();
+                                                    studentSelect.append('<option value="">Select a Student</option>');
+                                                    
+                                                    data.forEach(student => {
+                                                        const option = new Option(
+                                                            student.std_name + ' (' + student.acadimic_no + ')',
+                                                            student.id,
+                                                            false,
+                                                            false
+                                                        );
+                                                        studentSelect.append(option);
+                                                    });
+                                                    
+                                                    studentSelect.trigger('change');
+                                                })
+                                                .catch(error => {
+                                                    console.error('Error fetching students:', error);
                                                 });
-                                            })
-                                            .catch(error => {
-                                                console.error('Error fetching majors:', error);
-                                            });
-                                    } else {
-                                        // Clear the majors if no college is selected
-                                        majorSelect.innerHTML = '<option value="">Select a Major</option>';
-                                    }
+                                        } else {
+                                            studentSelect.empty();
+                                            studentSelect.append('<option value="">Select a Student</option>');
+                                            studentSelect.trigger('change');
+                                        }
+                                    });
                                 });
                             </script>
 
 
                             <div class="form-group row">
-								<div class="col-lg-12 text-center">
-									<input type="submit" name="submit" class="btn btn-primary" value="Save">
+								<div class="col-lg-12 text-center" style="margin-top: 30px;">
+									<button type="submit" name="submit" class="btn btn-primary">
+										<i class="fa fa-save"></i> Add Student to Class
+									</button>
+									<a href="classmembers.php?id=<?php echo isset($_GET['id']) ? $_GET['id'] : '';?>" class="btn btn-secondary" style="margin-left: 10px;">
+										<i class="fa fa-times"></i> Cancel
+									</a>
 								</div>
                             </div>
 
@@ -186,6 +213,6 @@
 		</div>
 	</div>
 </div>
-<?php //include 'include/footer.php';?>
+<?php include 'include/footer.php';?>
 </body>
 </html>

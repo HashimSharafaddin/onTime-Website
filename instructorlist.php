@@ -22,11 +22,12 @@
 
 
                     <div class="card-header">
-                        <div class="row" style="justify-content: space-between; padding: 20px">
-                            <h4>Instructors</h4>
-                            <button onclick="window.location.href='instructorinfo.php'"  class="btn btn-primary">Add Instructor</button>
+                        <div class="row" style="justify-content: space-between; align-items: center; margin: 0;">
+                            <h4><i class="fa fa-chalkboard-teacher"></i> Instructors Management</h4>
+                            <button onclick="window.location.href='instructorinfo.php'"  class="btn btn-primary">
+                                <i class="fa fa-user-plus"></i> Add Instructor
+                            </button>
                         </div>
-
                     </div>
 
 
@@ -50,11 +51,11 @@
 							<table id="userList" class="table table-bordered table-hover table-striped">
 								<thead class="thead-light">
 								<tr>
-									<th scope="col">#</th>
-									<th scope="col">Name</th>
-									<th scope="col">Number</th>
-									<th scope="col">College</th>
-									<th scope="col">Action</th>
+									<th scope="col"><i class="fa fa-hashtag"></i> #</th>
+									<th scope="col"><i class="fa fa-user"></i> Name</th>
+									<th scope="col"><i class="fa fa-id-badge"></i> Employee Number</th>
+									<th scope="col"><i class="fa fa-building"></i> College</th>
+									<th scope="col"><i class="fa fa-cog"></i> Actions</th>
 								</tr>
 								</thead>
 								<tbody>
@@ -70,13 +71,18 @@
                                             <td><?php echo $row['c_name']; ?></td>
 
 
-											<td>
-
-                                                <a href="instructorinfo.php?id=<?php echo $row['id'];?>" class="btn btn-success" style="margin: 5px"><i class="fa fa-edit"></i></a>
-
-
-                                                <a href="?id_inst=<?php echo $row['id'];?>" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this news?')" style="margin: 5px"><i class="fa fa-trash"></i></a>
-
+											<td class="table-actions">
+                                                <a href="instructorinfo.php?id=<?php echo $row['id'];?>" 
+                                                   class="btn btn-success btn-sm" 
+                                                   title="Edit Instructor">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
+                                                <a href="?id_inst=<?php echo $row['id'];?>" 
+                                                   class="btn btn-danger btn-sm" 
+                                                   onclick="return confirm('Are you sure you want to delete this instructor?')" 
+                                                   title="Delete Instructor">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
 											</td>
 											</tr>
 										<?php }
@@ -90,6 +96,6 @@
 		</div>
 	</div>
 </div>
-<?php //include 'include/footer.php';?>
+<?php include 'include/footer.php';?>
 </body>
 </html>

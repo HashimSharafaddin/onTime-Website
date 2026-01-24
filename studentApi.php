@@ -1,15 +1,8 @@
 <?php
-
-//echo 'Hello, this is PHP.'
-
-?>
-
-<?php
 include 'include/connection.php';
+include 'include/security.php';
+include 'include/db_helper.php';
 include 'image/baseurl.php';
-//include 'action/time.php';
-//define('img_content', $image_content);
-
 
 if (isset($_GET['getRegisteredClasses'])){
 
@@ -25,7 +18,18 @@ if (isset($_GET['getRegisteredClasses'])){
 
     // Access parameters
     if (isset($params['studentID'])) {
-        $userID = $params['studentID'];
+        $userID = sanitizeInt($params['studentID']);
+        
+        if(!$userID || $userID <= 0) {
+            $result['err_no'] = 1;
+            $result['err_msg'] = 'Invalid studentID';
+            $response['result'] = $result;
+            $data = array('registeredClasses'=> null);
+            $response['Data'] = $data;
+            header( 'Content-Type: application/json; charset=utf-8' );
+            echo json_encode($response, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+            die();
+        }
 
         $query1 = "
                 SELECT s.*, sbj_name, sbj_code, inst_name, 
@@ -37,31 +41,32 @@ if (isset($_GET['getRegisteredClasses'])){
                 JOIN tbl_instructor AS i ON s.instructor_id = i.id
                 JOIN tbl_class_students AS cs ON s.id = cs.class_id
                 where CURDATE() BETWEEN s.from_date AND s.to_date 
-                AND cs.student_id = '".$userID."'";
-        $sql1 = mysqli_query($conn, $query1);
+                AND cs.student_id = ?";
+        
+        $students = dbFetchAll($conn, $query1, array($userID));
         $name = array();
 
-        while ($students = mysqli_fetch_assoc($sql1)) {
-
-            $comment['classId'] = $students['id'];
-            $comment['days'] = $students['days'];
-            $comment['fromDate'] = $students['from_date'];
-            $comment['toDate'] = $students['to_date'];
-            $comment['fromTime'] = $students['from_time'];
-            $comment['toTime'] = $students['to_time'];
-            $comment['classroomNo'] = $students['classroom_no'];
-            $comment['sbjName'] = $students['sbj_name'];
-            $comment['sbjCode'] = $students['sbj_code'];
-            $comment['instName'] = $students['inst_name'];
-            $comment['academicNo'] = $students['acadimic_no'];
-            $comment['stdId'] = $students['student_id'];
-            $comment['studentsCount'] = $students['students_count'];
+        foreach ($students as $student) {
+            $comment = array();
+            $comment['classId'] = (int)$student['id'];
+            $comment['days'] = htmlspecialchars($student['days']);
+            $comment['fromDate'] = $student['from_date'];
+            $comment['toDate'] = $student['to_date'];
+            $comment['fromTime'] = $student['from_time'];
+            $comment['toTime'] = $student['to_time'];
+            $comment['classroomNo'] = htmlspecialchars($student['classroom_no']);
+            $comment['sbjName'] = htmlspecialchars($student['sbj_name']);
+            $comment['sbjCode'] = htmlspecialchars($student['sbj_code']);
+            $comment['instName'] = htmlspecialchars($student['inst_name']);
+            $comment['academicNo'] = htmlspecialchars($student['acadimic_no']);
+            $comment['stdId'] = (int)$student['student_id'];
+            $comment['studentsCount'] = (int)$student['students_count'];
             array_push($name, $comment);
         }
 
         if (empty($name)){
             $result['err_no'] = 1;
-            $result['err_msg'] = 'No data'.$userID;
+            $result['err_msg'] = 'No data found';
             $response['result'] = $result;
             $data = array('registeredClasses'=> null);
         }
@@ -71,10 +76,6 @@ if (isset($_GET['getRegisteredClasses'])){
             $response['result'] = $result;
             $data = array('registeredClasses'=> $name);
         }
-
-//        $response['Data'] = $data;
-
-
     }
     else {
         // Handle missing userID in requestParams
@@ -86,12 +87,9 @@ if (isset($_GET['getRegisteredClasses'])){
 
     $response['Data'] = $data;
 
-
     header( 'Content-Type: application/json; charset=utf-8' );
-    echo $val= str_replace('\\/', '/', json_encode($response,JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+    echo str_replace('\\/', '/', json_encode($response, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
     die();
-
-
 }
 
 else if (isset($_GET['getClassReport'])){
@@ -107,12 +105,12 @@ else if (isset($_GET['getClassReport'])){
         exit;
     }
 
-    $userID = isset($params['studentID']) ? $params['studentID'] : null;
-    $classID = isset($params['classID']) ? $params['classID'] : null;
+    $userID = isset($params['studentID']) ? sanitizeInt($params['studentID']) : null;
+    $classID = isset($params['classID']) ? sanitizeInt($params['classID']) : null;
 
 
     // Access parameters
-    if ($userID!=null &&  $classID!=null) {
+    if ($userID && $userID > 0 && $classID && $classID > 0) {
 
 //        $userID = 2;
 //        $classID = 11;
@@ -167,25 +165,25 @@ else if (isset($_GET['getClassReport'])){
                    JOIN     tbl_class c ON  c.id = s.class_id
                    JOIN     tbl_lectures l ON  l.class_id = c.id
                    LEFT JOIN    tbl_lecture_dtl la ON s.student_id = la.student_id
-                    AND l.lec_code = la.lec_code WHERE l.class_id  = '".$classID."' AND s.student_id = '".$userID."'";
+                    AND l.lec_code = la.lec_code WHERE l.class_id  = ? AND s.student_id = ?";
 
-
-        $sql_classes = mysqli_query($conn, $classes_query);
+        $classes = dbFetchAll($conn, $classes_query, array($classID, $userID));
         $classes_array = array();
 
-        while ($class = mysqli_fetch_assoc($sql_classes)) {
-            $c_object['lecCode'] =       $class['lec_code'];
-            $c_object['lecDate'] =          $class['lec_date'];
-            $c_object['classroom'] =      $class['classroom_no'];
-            $c_object['sbjCode'] =        $class['sbj_code'];
-            $c_object['sbjName'] =      $class['sbj_name'];
-            $c_object['studentId'] =        $class['student_id'];
-            $c_object['academicNo']=    $class['student_acadimic_no'];
-            $c_object['studentName'] =      $class['std_name'];
-            $c_object['classId'] =      $class['classId'];
-            $c_object['hasExcuseFlag'] =      $class['has_excuse_flag'];
-            $c_object['excuseStatus'] =      $class['excuse_status'];
-            $c_object['present_flag'] =      $class['present_flag'];
+        foreach ($classes as $class) {
+            $c_object = array();
+            $c_object['lecCode'] = htmlspecialchars($class['lec_code']);
+            $c_object['lecDate'] = $class['lec_date'];
+            $c_object['classroom'] = htmlspecialchars($class['classroom_no']);
+            $c_object['sbjCode'] = htmlspecialchars($class['sbj_code']);
+            $c_object['sbjName'] = htmlspecialchars($class['sbj_name']);
+            $c_object['studentId'] = (int)$class['student_id'];
+            $c_object['academicNo'] = htmlspecialchars($class['student_acadimic_no']);
+            $c_object['studentName'] = htmlspecialchars($class['std_name']);
+            $c_object['classId'] = (int)$class['classId'];
+            $c_object['hasExcuseFlag'] = (int)$class['has_excuse_flag'];
+            $c_object['excuseStatus'] = $class['excuse_status'];
+            $c_object['present_flag'] = $class['present_flag'];
             array_push($classes_array, $c_object);
         }
 

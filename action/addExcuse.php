@@ -5,7 +5,7 @@ include '../include/connection.php';
 include '../image/baseurl.php';
 
 
-    define('excuses_image', $image_path);
+    define('excusesImages', $image_path);
 
     $student_id = $_POST['student_id'];
     $class_id = $_POST['class_id'];
@@ -34,7 +34,6 @@ include '../image/baseurl.php';
                  '".$crt_date."', '".$photo."', (SELECT acadimic_no from tbl_student WHERE id = '".$student_id."')  )";
 
 
-//        $sql_insert_excuse = mysqli_query($conn, $insert_query);
 
         if ($conn->query($insert_query) !== True) {
             $success = false;

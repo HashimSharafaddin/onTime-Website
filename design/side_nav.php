@@ -138,7 +138,7 @@
 
             <ul class="bottom-link" style="margin-bottom: 40px;">
                 <li>
-                    <a href="include/logout.php">
+                    <a href="include/logout.php" style="color: #ff6b6b;">
                         <ion-icon name="log-out-outline"></ion-icon>
                         <span class="links">Logout</span>
                     </a>

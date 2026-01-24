@@ -119,7 +119,7 @@ font-weight: 500;
 			<div role="tabpanel">
 				<div class="card">
 					<div class="card-header">
-						<h4>Class Info</h4>
+						<h4><i class="fa fa-list"></i> Class Information</h4>
 					</div>
 					<div class="card-body">
 
@@ -168,7 +168,7 @@ font-weight: 500;
                         ?>
 
 
-                        <form class="form" style="padding-right: 20%;padding-left: 20%;" role="form" method="post" enctype="multipart/form-data">
+                        <form class="form" style="padding: 20px 15%;" role="form" method="post" enctype="multipart/form-data">
 
 <!--                            <div class="form-group row">-->
 <!--								<label class="col-lg-3 col-form-label form-control-label">Semester</label>-->
@@ -200,19 +200,21 @@ font-weight: 500;
 
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Is Completed</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-check-circle"></i> Is Completed
+								</label>
                                 <div class="col-lg-9">
-
-                                    <input type="checkbox"   name="done_flag" name="done_flag"
+                                    <input type="checkbox" name="done_flag" 
                                            value="<?php echo $result['done_flag']; ?>"
-                                    >
-
+                                           <?php echo $result['done_flag'] == 1 ? 'checked' : ''; ?>>
                                 </div>
                             </div>
 
 
                             <div class="form-group row">
-								<label class="col-lg-3 col-form-label form-control-label">Subject</label>
+								<label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-book"></i> Subject
+								</label>
 								<div class="col-lg-9">
 									<?php
 										include 'include/connection.php';
@@ -221,15 +223,16 @@ font-weight: 500;
 										$cat_sel_equals = mysqli_query($conn, $cat_que);
 										$data_name = mysqli_fetch_assoc($cat_sel_equals);
 									?>
-									<select name="subject" class="form-control" required>
+									<select name="subject" class="form-control select2-search" required>
+										<option value="">Select a Subject</option>
 										<?php while ($data = mysqli_fetch_assoc($cat_sel)) {
 											if ($data['id'] == $result['subject_id']) {?>
-												<option selected="<?php echo $result['subject_id'];?>" value="<?php echo $data['id'];?>">
-													<?php echo $data['sbj_name'];?>
+												<option selected value="<?php echo $data['id'];?>">
+													<?php echo htmlspecialchars($data['sbj_name']); ?> (<?php echo htmlspecialchars($data['sbj_code']); ?>)
 												</option>
 											<?php } else { ?>
 												<option value="<?php echo $data['id'];?>">
-													<?php echo $data['sbj_name'];?>
+													<?php echo htmlspecialchars($data['sbj_name']); ?> (<?php echo htmlspecialchars($data['sbj_code']); ?>)
 												</option>
 											}
 										<?php }} ?>
@@ -239,7 +242,9 @@ font-weight: 500;
 
 
                             <div class="form-group row">
-								<label class="col-lg-3 col-form-label form-control-label">Instructor</label>
+								<label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-chalkboard-teacher"></i> Instructor
+								</label>
 								<div class="col-lg-9">
 									<?php
 										include 'include/connection.php';
@@ -248,16 +253,17 @@ font-weight: 500;
 										$cat_sel_equals = mysqli_query($conn, $cat_que);
 										$data_name = mysqli_fetch_assoc($cat_sel_equals);
 									?>
-									<select name="instructor" class="form-control" required>
+									<select name="instructor" class="form-control select2-search" required>
+										<option value="">Select an Instructor</option>
 										<?php while ($data = mysqli_fetch_assoc($cat_sel)) {
 											if ($data['id'] == $result['instructor_id']) {?>
-												<option selected="<?php echo $result['instructor_id'];?>" value="<?php echo $data['id'];?>">
-													<?php echo $data['inst_name'];?>
+												<option selected value="<?php echo $data['id'];?>">
+													<?php echo htmlspecialchars($data['inst_name']); ?> (<?php echo htmlspecialchars($data['emp_no']); ?>)
 												</option>
 											<?php }
                                             else { ?>
 												<option value="<?php echo $data['id'];?>">
-													<?php echo $data['inst_name'];?>
+													<?php echo htmlspecialchars($data['inst_name']); ?> (<?php echo htmlspecialchars($data['emp_no']); ?>)
 												</option>
 											}
 										<?php }} ?>
@@ -267,57 +273,66 @@ font-weight: 500;
 
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Classroom</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-door-open"></i> Classroom
+								</label>
                                 <div class="col-lg-9">
-                                    <input class="form-control" name="classroom" value="<?php echo $result['classroom_no'];?>" required>
+                                    <input class="form-control" name="classroom" value="<?php echo htmlspecialchars($result['classroom_no']);?>" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-list-ol"></i> Number of Lectures
+								</label>
+                                <div class="col-lg-9">
+                                    <input class="form-control" type="number" name="lec_count" value="<?php echo htmlspecialchars($result['lecture_count']);?>" required min="1">
                                 </div>
                             </div>
 
 
-                            <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Number of Lectures</label>
-                                <div class="col-lg-9">
-                                    <input class="form-control" name="lec_count" value="<?php echo $result['lecture_count'];?>" required>
-                                </div>
-                            </div>
-
-
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">From date</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-calendar-alt"></i> From Date
+								</label>
                                 <div class="col-lg-9">
-                                    <input class="form-control" type="date" dataformatas="mm-dd-yyyy" id="from_date" name="fromdate"
+                                    <input class="form-control" type="date" id="from_date" name="fromdate"
                                            value="<?php echo $result['from_date'];?>"
                                            required>
-                                    <br>
                                 </div>
                             </div>
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">To date</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-calendar-alt"></i> To Date
+								</label>
                                 <div class="col-lg-9">
-                                    <input class="form-control" type="date" dataformatas="mm-dd-yyyy" id="to_date" name="todate"
+                                    <input class="form-control" type="date" id="to_date" name="todate"
                                            value="<?php echo $result['to_date'];?>"
-                                           required><br>
+                                           required>
                                 </div>
                             </div>
 
-
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">From Time</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-clock"></i> From Time
+								</label>
                                 <div class="col-lg-9">
                                     <input class="form-control" type="time" id="from_time" name="fromtime"
                                            value="<?php echo $result['from_time'];?>"
-                                           required><br>
+                                           required>
                                 </div>
                             </div>
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">To Time</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-clock"></i> To Time
+								</label>
                                 <div class="col-lg-9">
-                                    <input class="form-control" type="time"  id="from_time" name="totime"
+                                    <input class="form-control" type="time" id="to_time" name="totime"
                                            value="<?php echo $result['to_time'];?>"
-                                           required><br>
+                                           required>
                                 </div>
                             </div>
 
@@ -325,8 +340,11 @@ font-weight: 500;
 
 
 
-                            <div class="row" style="align-items: center; margin: 5px">
-                                <label for="pills" class="row-label">Select Days </label>
+                            <div class="form-group row" style="align-items: center; margin: 20px 0;">
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-calendar-week"></i> Select Days
+								</label>
+                                <div class="col-lg-9">
 
 <!--                                <form id="myForm">-->
 
@@ -356,8 +374,7 @@ font-weight: 500;
                                         ?>
                                     </div>
                                 </fieldset>
-
-
+                                </div>
                             </div>
 
                             <input type="hidden" name="checkedItems" id="checkedItems" value="<?php echo $result['days'];?>">
@@ -365,8 +382,13 @@ font-weight: 500;
 
 
 							<div class="form-group row">
-								<div class="col-lg-12 text-center">
-                                    <button id="myButton" type="submit" name="submit" class="btn btn-primary" value="Save">Save</button>
+								<div class="col-lg-12 text-center" style="margin-top: 30px;">
+                                    <button id="myButton" type="submit" name="submit" class="btn btn-primary">
+										<i class="fa fa-save"></i> Save Class
+									</button>
+									<a href="classes.php" class="btn btn-secondary" style="margin-left: 10px;">
+										<i class="fa fa-times"></i> Cancel
+									</a>
                                 </div>
 							</div>
 
@@ -414,6 +436,6 @@ font-weight: 500;
 		</div>
 	</div>
 </div>
-<?php //include 'include/footer.php';?>
+<?php include 'include/footer.php';?>
 </body>
 </html>

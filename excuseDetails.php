@@ -11,7 +11,7 @@
 			<div role="tabpanel">
 				<div class="card">
 					<div class="card-header">
-						<h4>Excuse Details</h4>
+						<h4><i class="fa fa-file-text"></i> Excuse Details</h4>
 					</div>
 					<div class="card-body">
 
@@ -75,65 +75,61 @@
 
 
 
-                        <form class="form" style="padding-right: 20%;padding-left: 20%;" role="form" method="post" enctype="multipart/form-data">
+                        <form class="form" style="padding: 20px 15%;" role="form" method="post" enctype="multipart/form-data">
 
 
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Student</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-user"></i> Student
+								</label>
                                 <div class="col-lg-9">
-                                    <input class="form-control"  readonly="true" name="student_name" value="<?php echo $result['student_name'];?>" >
+                                    <input class="form-control"  readonly="true" name="student_name" value="<?php echo htmlspecialchars($result['student_name']);?>" >
                                 </div>
                             </div>
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Class</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-book"></i> Class
+								</label>
                                 <div class="col-lg-9">
-                                    <input class="form-control"  readonly="true" name="class" value="<?php echo $result['sbj_name'] ;?> (<?php echo $result['sbj_code'];?>)" >
-                                </div>
-                            </div>
-
-
-<!---->
-                            <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Lecture Date</label>
-                                <div class="col-lg-9">
-                                    <input class="form-control"  readonly="true" name="lec_date" value="<?php echo $result['lec_date'];?>" >
-                                </div>
-                            </div>
-
-
-
-
-<!--                            <div class="form-group row">-->
-<!--                                <label class="col-lg-3 col-form-label form-control-label">Lecture Date</label>-->
-<!--                                <div class="col-lg-9">-->
-<!--                                    <input class="form-control" type="date" dataformatas="mm-dd-yyyy" readonly="true"  name="lec_date"-->
-<!--                                           value="--><?php //echo $result['lec_date'];?><!--"><br>-->
-<!--                                </div>-->
-<!--                            </div>-->
-
-
-
-                            <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Reason of Excuse</label>
-                                <div class="col-lg-9">
-                                    <input class="form-control"  readonly="true" name="reason_title" value="<?php echo $result['title'];?>" >
+                                    <input class="form-control"  readonly="true" name="class" value="<?php echo htmlspecialchars($result['sbj_name']); ?> (<?php echo htmlspecialchars($result['sbj_code']);?>)" >
                                 </div>
                             </div>
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Description</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-calendar"></i> Lecture Date
+								</label>
                                 <div class="col-lg-9">
-                                    <input class="form-control"  readonly="true" name="reason_desc" value="<?php echo $result['body'];?>" >
+                                    <input class="form-control"  readonly="true" name="lec_date" value="<?php echo htmlspecialchars($result['lec_date']);?>" >
                                 </div>
                             </div>
 
+                            <div class="form-group row">
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-comment"></i> Reason of Excuse
+								</label>
+                                <div class="col-lg-9">
+                                    <input class="form-control"  readonly="true" name="reason_title" value="<?php echo htmlspecialchars($result['title']);?>" >
+                                </div>
+                            </div>
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Add Date</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-align-left"></i> Description
+								</label>
                                 <div class="col-lg-9">
-                                    <input class="form-control"  readonly="true" name="create_date" value="<?php echo $result['create_date'];?>" >
+                                    <textarea class="form-control"  readonly="true" name="reason_desc" rows="3"><?php echo htmlspecialchars($result['body']);?></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-clock"></i> Add Date
+								</label>
+                                <div class="col-lg-9">
+                                    <input class="form-control"  readonly="true" name="create_date" value="<?php echo htmlspecialchars($result['create_date']);?>" >
                                 </div>
                             </div>
 
@@ -141,18 +137,22 @@
 
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Excuse Document</label>
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-file-image"></i> Excuse Document
+								</label>
                                 <div class="col-lg-9">
-
-
-                                    <a href="<?php include 'image/baseurl.php';?><?php echo $image_path.$result['img_name'];?>" id="example1" title="<?php echo $result['img_name'] ?>">
-                                        <img src="<?php include 'image/baseurl.php';?><?php echo $image_path.$result['img_name'];?>" height=100%; width=30% id=myImg>
+                                    <?php include 'image/baseurl.php';?>
+                                    <a href="<?php echo $image_path.$result['img_name'];?>" 
+                                       id="example1" 
+                                       title="<?php echo htmlspecialchars($result['img_name']); ?>" 
+                                       target="_blank"
+                                       class="d-inline-block">
+                                        <img src="<?php echo $image_path.$result['img_name'];?>" 
+                                             style="max-width: 300px; max-height: 300px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" 
+                                             id="myImg"
+                                             alt="Excuse Document">
                                     </a>
-
-
-
                                 </div>
-
                             </div>
 
 
@@ -163,24 +163,28 @@
 
 
                             <div class="form-group row">
-                                <label class="col-lg-3 col-form-label form-control-label">Status</label>
-
+                                <label class="col-lg-3 col-form-label form-control-label">
+									<i class="fa fa-info-circle"></i> Status
+								</label>
                                 <div class="col-lg-9">
-
-                                <select name="approve_flag" id="approve_flag" class="form-control">
+                                <select name="approve_flag" id="approve_flag" class="form-control select2-search" required>
                                     <option value="0" <?php if ($result['approve_flag'] == 0) echo 'selected'; ?>>New</option>
                                     <option value="1" <?php if ($result['approve_flag'] == 1) echo 'selected'; ?>>Approved</option>
                                     <option value="2" <?php if ($result['approve_flag'] == 2) echo 'selected'; ?>>Rejected</option>
                                 </select>
-
                                 </div>
                             </div>
 
 
 
 							<div class="form-group row">
-								<div class="col-lg-12 text-center">
-                                    <button id="myButton" type="submit" name="submit" class="btn btn-primary" value="Save">Save</button>
+								<div class="col-lg-12 text-center" style="margin-top: 30px;">
+                                    <button id="myButton" type="submit" name="submit" class="btn btn-primary">
+										<i class="fa fa-save"></i> Update Status
+									</button>
+									<a href="excusesList.php" class="btn btn-secondary" style="margin-left: 10px;">
+										<i class="fa fa-times"></i> Cancel
+									</a>
                                 </div>
 							</div>
 
@@ -192,6 +196,6 @@
 		</div>
 	</div>
 </div>
-<?php //include 'include/footer.php';?>
+<?php include 'include/footer.php';?>
 </body>
 </html>

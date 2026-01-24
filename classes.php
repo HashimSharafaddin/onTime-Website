@@ -17,8 +17,10 @@
 
                     <div class="card-header">
                         <div class="row" style="justify-content: space-between; padding: 20px">
-                            <h4>Classes</h4>
-                            <button onclick="window.location.href='classinfo.php'"  class="btn btn-primary">Add Class</button>
+                            <h4><i class="fa fa-list"></i> Classes Management</h4>
+                            <button onclick="window.location.href='classinfo.php'"  class="btn btn-primary">
+                                <i class="fa fa-plus-circle"></i> Add Class
+                            </button>
                         </div>
 
                     </div>
@@ -45,14 +47,14 @@
 								<thead class="thead-light">
 								<tr>
 
-                                    <th scope="col">#</th>
-                                    <th scope="col">Subject</th>
-                                    <th scope="col">Classroom</th>
-                                    <th scope="col">Instructor</th>
-                                    <th scope="col">No. of Students</th>
-                                    <th scope="col">Days</th>
-                                    <th scope="col">Date</th>
-                                    <th scope="col">Action</th>
+                                    <th scope="col"><i class="fa fa-hashtag"></i> #</th>
+                                    <th scope="col"><i class="fa fa-book"></i> Subject</th>
+                                    <th scope="col"><i class="fa fa-door-open"></i> Classroom</th>
+                                    <th scope="col"><i class="fa fa-chalkboard-teacher"></i> Instructor</th>
+                                    <th scope="col"><i class="fa fa-users"></i> No. of Students</th>
+                                    <th scope="col"><i class="fa fa-calendar-week"></i> Days</th>
+                                    <th scope="col"><i class="fa fa-calendar-alt"></i> Date</th>
+                                    <th scope="col"><i class="fa fa-cog"></i> Actions</th>
 
 								</tr>
 								</thead>
@@ -76,16 +78,34 @@
                                             <td><?php echo $row['from_date'] ?> - <?php echo $row['to_date'] ?></td>
 
 											<td>
-                                                <a href="classinfo.php?id=<?php echo $row['id'];?>" class="btn btn-success" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-edit" title="Edit"></i></a>
+                                                <a href="classinfo.php?id=<?php echo $row['id'];?>" 
+                                                   class="btn btn-success btn-sm" 
+                                                   style="margin: 2px;"
+                                                   title="Edit Class">
+                                                    <i class="fa fa-edit"></i>
+                                                </a>
 
-                                                <a href="classmembers.php?id=<?php echo $row['id'];?>" class="btn btn-primary" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-users" title="Students"></i></a>
+                                                <a href="classmembers.php?id=<?php echo $row['id'];?>" 
+                                                   class="btn btn-primary btn-sm" 
+                                                   style="margin: 2px;"
+                                                   title="View Students">
+                                                    <i class="fa fa-users"></i>
+                                                </a>
 
-                                                <a href="lectures.php?c_id=<?php echo $row['id'];?>" class="btn btn-primary" style="margin-left: 10px;margin-right: 10px; color: #9fd256"><i class="fa fa-list" title="Lectures"></i></a>
+                                                <a href="lectures.php?c_id=<?php echo $row['id'];?>" 
+                                                   class="btn btn-info btn-sm" 
+                                                   style="margin: 2px;"
+                                                   title="View Lectures">
+                                                    <i class="fa fa-list"></i>
+                                                </a>
 
-<!--                                                <a href="addstudentclass.php?id=--><?php //echo $row['id'];?><!--" class="btn btn-info" style="margin-left: 10px;margin-right: 10px;"><i class="fa fa-user-plus"  title="Add student"></i></a>-->
-
-                                                <a href="?id_class=<?php echo $row['id'];?>" class="btn btn-danger" style="margin-left: 10px;margin-right: 10px;"
-                                                   onclick="return confirm('Are you sure you want to delete this class?')"><i class="fa fa-trash" title="Delete"></i></a>
+                                                <a href="?id_class=<?php echo $row['id'];?>" 
+                                                   class="btn btn-danger btn-sm" 
+                                                   style="margin: 2px;"
+                                                   onclick="return confirm('Are you sure you want to delete this class?')"
+                                                   title="Delete Class">
+                                                    <i class="fa fa-trash"></i>
+                                                </a>
 
 											</td>
 											</tr>
@@ -100,6 +120,6 @@
 		</div>
 	</div>
 </div>
-<?php //include 'include/footer.php';?>
+<?php include 'include/footer.php';?>
 </body>
 </html>

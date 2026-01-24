@@ -30,10 +30,12 @@ $subject_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT (SELECT COUNT(id
            font-weight: bold; 
            text-align: center; 
            color: #2c3e50; 
-           margin: 25px 0; 
+           margin: 30px 0 40px 0; 
            text-transform: uppercase;
-           letter-spacing: 2px;">
-    Web Portal for College & Management
+           letter-spacing: 2px;
+           padding-bottom: 20px;
+           border-bottom: 3px solid #1891d1;">
+    <i class="fa fa-university"></i> Web Portal for College & Management
 </h1>
 
         <div class="overview" >
@@ -116,6 +118,6 @@ $subject_count = mysqli_fetch_assoc(mysqli_query($conn, "SELECT (SELECT COUNT(id
 
 
 </div>
-<?php //include 'include/footer.php';?>
+<?php include 'include/footer.php';?>
 </body>
 </html>

@@ -1,0 +1,750 @@
+/**
+ * Custom CSS for Smart Attendance System
+ * Consistent styling across all pages
+ */
+
+/* ============================================
+   CARD STYLING
+   ============================================ */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #1891d1 0%, #1d64c2 100%);
+    color: white;
+    padding: 20px 25px;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+}
+
+.card-header h4 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-header h4 i {
+    font-size: 24px;
+}
+
+/* Add margin between icon and text in all titles */
+h4 i,
+h3 i,
+h2 i,
+h1 i,
+.card-header h4 i,
+.card-header h3 i,
+.card-header h2 i,
+h4 > i,
+h3 > i,
+h2 > i,
+h1 > i,
+.card-header h4 > i,
+.card-header h3 > i,
+.card-header h2 > i {
+    margin-right: 12px !important;
+    margin-left: 0 !important;
+}
+
+/* Ensure proper spacing for icons in titles */
+.card-header h4,
+.card-header h3,
+.card-header h2,
+h4,
+h3,
+h2,
+h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Fix for titles that don't use flex */
+.card-header h4:not([style*="display"]),
+.card-header h3:not([style*="display"]),
+.card-header h2:not([style*="display"]) {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* ============================================
+   BUTTON STYLING
+   ============================================ */
+.btn {
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #1891d1 0%, #1d64c2 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1d64c2 0%, #1891d1 100%);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #0acf97 0%, #08a67a 100%);
+    color: white;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #08a67a 0%, #0acf97 100%);
+    color: white;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #d32f2f 0%, #f44336 100%);
+    color: white;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    color: white;
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, #138496 0%, #17a2b8 100%);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #5a6268 0%, #6c757d 100%);
+    color: white;
+}
+
+/* ============================================
+   TABLE STYLING
+   ============================================ */
+.table-responsive {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.table {
+    margin-bottom: 0;
+    background: white;
+}
+
+.table thead {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.table thead th {
+    border: none;
+    padding: 15px;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #495057;
+    vertical-align: middle;
+}
+
+.table thead th i {
+    margin-right: 8px;
+    color: #1891d1;
+    font-size: 16px;
+}
+
+.table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.01);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.table tbody td {
+    padding: 15px;
+    vertical-align: middle;
+    border-top: 1px solid #e9ecef;
+    font-size: 14px;
+}
+
+.table-bordered {
+    border: 1px solid #e9ecef;
+}
+
+.table-bordered thead th {
+    border: 1px solid #e9ecef;
+}
+
+.table-bordered tbody td {
+    border: 1px solid #e9ecef;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f8f9fa;
+}
+
+/* ============================================
+   BADGE STYLING
+   ============================================ */
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.badge i {
+    font-size: 11px;
+}
+
+.badge-success-lighten {
+    background-color: rgba(10, 207, 151, 0.18);
+    color: #0acf97;
+}
+
+.badge-danger-lighten {
+    background-color: rgba(244, 67, 54, 0.18);
+    color: #f44336;
+}
+
+.badge-warning-lighten {
+    background-color: rgba(255, 152, 0, 0.18);
+    color: #ff9800;
+}
+
+.badge-info-lighten {
+    background-color: rgba(23, 162, 184, 0.18);
+    color: #17a2b8;
+}
+
+.badge-dark-lighten {
+    background-color: rgba(49, 58, 70, 0.18);
+    color: #313a46;
+}
+
+/* ============================================
+   FORM STYLING
+   ============================================ */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 12px 15px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.form-control:focus {
+    border-color: #1891d1;
+    box-shadow: 0 0 0 0.2rem rgba(24, 145, 209, 0.25);
+    outline: none;
+}
+
+.form-control:disabled {
+    background-color: #f8f9fa;
+    opacity: 0.7;
+}
+
+select.form-control {
+    padding: 12px 35px 12px 15px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+    background-size: 16px;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.form-group.row {
+    margin-bottom: 20px;
+}
+
+/* Fix ALL dropdown and form labels - prevent cutting off */
+.form-group.row label,
+.form-group.row .col-form-label,
+.form-group.row label.col-form-label,
+label.col-form-label,
+.col-form-label.form-control-label,
+.form-group.row label[for],
+.form-group label {
+    padding-top: 12px !important;
+    padding-right: 20px !important;
+    padding-left: 15px !important;
+    padding-bottom: 12px !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+    line-height: 1.6 !important;
+    min-height: 45px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+}
+
+/* Special styling for labels with dropdowns (select fields) */
+.form-group.row:has(select) label,
+.form-group.row:has(select) .col-form-label {
+    padding-top: 12px !important;
+    padding-right: 20px !important;
+    padding-left: 15px !important;
+    padding-bottom: 12px !important;
+}
+
+.form-group.row label i,
+.form-group.row .col-form-label i,
+.form-group.row label.col-form-label i,
+label.col-form-label i,
+.col-form-label i,
+.form-group label i {
+    margin-right: 10px !important;
+    flex-shrink: 0 !important;
+    min-width: 20px !important;
+}
+
+/* Ensure parent columns don't cut off labels */
+.form-group.row .col-lg-3,
+.form-group.row .col-md-3,
+.form-group.row .col-sm-3,
+.form-group .col-lg-3 {
+    overflow: visible !important;
+    max-width: 100% !important;
+    padding-right: 15px !important;
+    min-width: 0 !important;
+}
+
+@media (max-width: 768px) {
+    .form-group.row label,
+    .form-group.row .col-form-label,
+    .form-group.row label.col-form-label,
+    label.col-form-label {
+        justify-content: flex-start !important;
+        text-align: left !important;
+    }
+}
+
+/* ============================================
+   PAGE HEADER STYLING
+   ============================================ */
+.page-header {
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.page-header h1,
+.page-header h2,
+.page-header h3,
+.page-header h4 {
+    margin: 0;
+    color: #002960;
+}
+
+/* ============================================
+   ACTION BUTTONS IN TABLES
+   ============================================ */
+.table .btn {
+    margin: 2px;
+    min-width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.table .btn i {
+    margin: 0;
+}
+
+/* ============================================
+   CARD HEADER BUTTONS
+   ============================================ */
+.card-header .row {
+    align-items: center;
+    margin: 0;
+}
+
+.card-header .btn {
+    margin-left: 10px;
+}
+
+/* ============================================
+   SPACING UTILITIES
+   ============================================ */
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.mb-30 {
+    margin-bottom: 30px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mt-30 {
+    margin-top: 30px;
+}
+
+.p-20 {
+    padding: 20px;
+}
+
+.p-25 {
+    padding: 25px;
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+@media (max-width: 768px) {
+    .card-header {
+        padding: 15px 20px;
+    }
+    
+    .card-header h4 {
+        font-size: 18px;
+    }
+    
+    .card-body {
+        padding: 20px;
+    }
+    
+    .table thead th,
+    .table tbody td {
+        padding: 10px;
+        font-size: 13px;
+    }
+    
+    .btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    
+    .card-header .row {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 15px;
+    }
+    
+    .card-header .btn {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ============================================
+   LOADING AND EMPTY STATES
+   ============================================ */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6c757d;
+}
+
+.empty-state i {
+    font-size: 64px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-state h5 {
+    margin-bottom: 10px;
+    color: #495057;
+}
+
+/* ============================================
+   ALERT STYLING
+   ============================================ */
+.alert {
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.alert-success {
+    background-color: rgba(10, 207, 151, 0.1);
+    color: #0acf97;
+    border-left: 4px solid #0acf97;
+}
+
+.alert-danger {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #f44336;
+    border-left: 4px solid #f44336;
+}
+
+.alert-info {
+    background-color: rgba(23, 162, 184, 0.1);
+    color: #17a2b8;
+    border-left: 4px solid #17a2b8;
+}
+
+.alert-warning {
+    background-color: rgba(255, 152, 0, 0.1);
+    color: #ff9800;
+    border-left: 4px solid #ff9800;
+}
+
+/* ============================================
+   MCONTAINER IMPROVEMENTS
+   ============================================ */
+.mcontainer {
+    padding: 20px 25px;
+}
+
+/* ============================================
+   ICON STYLING
+   ============================================ */
+.icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-wrapper i {
+    font-size: 16px;
+}
+
+/* ============================================
+   SELECT2 STYLING
+   ============================================ */
+.select2-container {
+    width: 100% !important;
+}
+
+.select2-container--bootstrap4 .select2-selection,
+.select2-container--bootstrap-5 .select2-selection {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 0;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.select2-container--bootstrap4 .select2-selection--single,
+.select2-container--bootstrap-5 .select2-selection--single {
+    height: 45px;
+    position: relative;
+    padding-right: 42px; /* space for arrow */
+}
+
+.select2-container--bootstrap4 .select2-selection--single .select2-selection__rendered,
+.select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
+    line-height: 45px; /* vertical center */
+    padding-left: 15px;
+    padding-right: 42px; /* keep text away from arrow */
+    display: flex;
+    align-items: center;
+    height: 45px;
+}
+
+.select2-container--bootstrap4 .select2-selection--single .select2-selection__arrow,
+.select2-container--bootstrap-5 .select2-selection--single .select2-selection__arrow {
+    height: 45px;
+    width: 36px;
+    right: 0 !important;
+    top: 0 !important;
+    position: absolute !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.select2-container--bootstrap4.select2-container--focus .select2-selection,
+.select2-container--bootstrap4.select2-container--open .select2-selection,
+.select2-container--bootstrap-5.select2-container--focus .select2-selection,
+.select2-container--bootstrap-5.select2-container--open .select2-selection {
+    border-color: #1891d1;
+    box-shadow: 0 0 0 0.2rem rgba(24, 145, 209, 0.25);
+}
+
+.select2-dropdown {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.select2-search--dropdown .select2-search__field {
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    padding: 8px 12px;
+}
+
+.select2-results__option {
+    padding: 10px 15px;
+}
+
+.select2-results__option--highlighted {
+    background-color: #1891d1;
+    color: white;
+}
+
+.select2-results__option[aria-selected="true"] {
+    background-color: #e9ecef;
+}
+
+/* Fix for Select2 container height */
+.select2-container--bootstrap4 .select2-selection--single .select2-selection__rendered,
+.select2-container--bootstrap-5 .select2-selection--single .select2-selection__rendered {
+    padding-right: 40px;
+}
+
+/* Clear (x) alignment */
+.select2-container--bootstrap4 .select2-selection--single .select2-selection__clear,
+.select2-container--bootstrap-5 .select2-selection--single .select2-selection__clear {
+    position: absolute;
+    right: 42px;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+}
+
+/* Arrow icon alignment (prevents it from drifting outside) */
+.select2-container--bootstrap4 .select2-selection--single .select2-selection__arrow b,
+.select2-container--bootstrap-5 .select2-selection--single .select2-selection__arrow b {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+}
+
+/* Ensure triangle never overflows the selection box */
+.select2-container--bootstrap4 .select2-selection--single,
+.select2-container--bootstrap-5 .select2-selection--single {
+    overflow: hidden !important;
+}
+
+/* Ensure search box is always visible in Select2 */
+.select2-container--bootstrap4 .select2-search--dropdown,
+.select2-container--bootstrap-5 .select2-search--dropdown {
+    display: block !important;
+    padding: 8px;
+}
+
+.select2-container--bootstrap4 .select2-search--dropdown .select2-search__field,
+.select2-container--bootstrap-5 .select2-search--dropdown .select2-search__field {
+    width: 100% !important;
+    padding: 8px 12px !important;
+}
+
+/* Ensure labels don't get cut off - comprehensive fix */
+.col-form-label,
+label.col-form-label,
+.form-control-label,
+.form-group label,
+.form-group.row label {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    hyphens: auto !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Fix for form group row labels */
+.form-group.row .col-lg-3,
+.form-group.row .col-md-3,
+.form-group.row .col-sm-3 {
+    overflow: visible !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
+.form-group.row .col-lg-9,
+.form-group.row .col-md-9,
+.form-group.row .col-sm-9 {
+    overflow: visible !important;
+}
+
+/* Ensure Select2 dropdowns work properly with labels */
+.select2-container {
+    width: 100% !important;
+    margin-top: 0 !important;
+}
+
+.select2-selection {
+    min-height: 45px !important;
+}
+
+/* ============================================
+   TABLE ACTION COLUMN
+   ============================================ */
+.table-actions {
+    white-space: nowrap;
+    text-align: center;
+}
+
+.table-actions .btn {
+    margin: 0 2px;
+}
+
