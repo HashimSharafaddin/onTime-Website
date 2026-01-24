@@ -65,8 +65,6 @@ The project exposes simple HTTP endpoints for mobile clients (JSON responses), i
 
 ## Screenshots
 
-> **Note**: Screenshots need to be added to `docs/screenshots/` folder.  
-> See `docs/screenshots/README.txt` for the list of required screenshot files.
 
 ### Dashboard
 
